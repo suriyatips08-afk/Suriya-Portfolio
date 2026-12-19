@@ -547,12 +547,13 @@ tabs.forEach(
   (t, i) =>
     (t.onclick = () => {
       if (i !== 2) resetGame();
+      if (i === 0) startField();
+      else stopField();
       tabs.forEach((b, j) => {
         buttonState(b, i === j);
         panels[j].hidden = i !== j;
       });
       appear(panels[i]);
-      if (i === 0) startField();
     }),
 );
 const canvas = $("#field"),
