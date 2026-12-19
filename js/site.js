@@ -378,7 +378,7 @@ function openCase(slug) {
     <div class="case-info">
       <dl class="facts"><div><dt>Role</dt><dd>${p.role}</dd></div><div><dt>Year</dt><dd>${p.year}</dd></div><div><dt>Tools</dt><dd>${p.tools.join(", ")}</dd></div></dl>
       <div class="narrative"><h3>The challenge</h3><p>${p.challenge}</p><h3>The approach</h3><p>${p.solution}</p>
-      ${p.externalUrl ? `<a class="pill" target="_blank" rel="noopener" href="${p.externalUrl}">${p.externalLabel}</a>` : ""}</div>
+      ${p.externalUrl ? `<a class="pill" target="_blank" rel="noopener" href="${uri(p.externalUrl)}">${p.externalLabel}</a>` : ""}</div>
     </div><div class="case-pics">${gallery}</div>
     <nav class="case-nav"><button data-project="${previous.slug}"><small>Previous project</small>${previous.title}</button><button data-project="${next.slug}"><small>Next project</small>${next.title}</button></nav>
   </article>`;
