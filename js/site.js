@@ -190,7 +190,7 @@ function renderWork() {
   rail.innerHTML = display
     .map(
       (p) =>
-        `<button class="tile" data-project="${p.slug}" aria-label="${projectLabel(p)}" data-pointer="View"><span class="card-img ${p.slug}"><img src="${cardCover(p)}" alt="${fullAlt(p)}" draggable="false"></span><span class="caption"><span><strong>${p.title}</strong><small>${p.type}</small>${p.externalUrl ? `<a class="card-external" href="${p.externalUrl}" target="_blank" rel="noopener">${p.externalLabel} ↗</a>` : ""}</span><span>${p.year}</span></span></button>`,
+        `<button class="tile" data-project="${p.slug}" aria-label="${projectLabel(p)}" data-pointer="View"><span class="card-img ${p.slug}"><img src="${cardCover(p)}" alt="${fullAlt(p)}" draggable="false"></span><span class="caption"><span><strong>${p.title}</strong><small>${p.type}</small></span><span>${p.year}</span></span></button>`,
     )
     .join("");
   tiles = $(".tile", rail);
