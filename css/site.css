@@ -2819,3 +2819,25 @@ blockquote {
     min-height: 4.5rem;
   }
 }
+
+
+/* Visible project resource links */
+.card-external {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: .55rem;
+  padding: .38rem .62rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: .72rem;
+  line-height: 1.25;
+  text-decoration: none;
+  opacity: .88;
+  position: relative;
+  z-index: 2;
+}
+.card-external:hover,
+.card-external:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+}
