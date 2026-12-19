@@ -346,7 +346,7 @@ let currentProject, pictureIndex;
 const closeButton = (label) =>
   `<button class="icon-btn" data-close aria-label="${label}"><svg aria-hidden="true"><use href="#cross"/></svg></button>`;
 function bindProjectTriggers(scope) {
-  $("[data-project]", scope).forEach((button) => {
+  $$("[data-project]", scope).forEach((button) => {
     button.addEventListener("click", (event) => {
       if (skipClick) {
         event.preventDefault();
