@@ -752,14 +752,4 @@ $("#reset-type").onclick = () => {
 const form = $("form");
 form.message.oninput = () =>
   form.message.setCustomValidity(form.message.value.trim() ? "" : "Please enter a message.");
-form.onsubmit = (e) => {
-  e.preventDefault();
-  const data = new FormData(form),
-    name = data.get("name").trim(),
-    email = data.get("email").trim();
-  const subject = encodeURIComponent("Portfolio enquiry from " + name);
-  const body = encodeURIComponent(`Hi Suriya,\n\n${data.get("message").trim()}\n\n— ${name}\n${email}`);
-  $(".form-note").textContent =
-    "Review and send the draft in your email app. If it didn’t open, use the direct email link.";
-  location.href = `mailto:${owner.email}?subject=${subject}&body=${body}`;
-};
+// Let the form's native action/method submit to FormSubmit. Do not redirect to mailto here.
