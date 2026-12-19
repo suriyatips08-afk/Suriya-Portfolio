@@ -1,0 +1,44 @@
+name: Replace portfolio from uploaded ZIP
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  extract-and-replace:
+    if: "!contains(github.event.head_commit.message, '[portfolio-sync]')"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify uploaded archive
+        run: test -f Suriya_Nateshkhanna_Portfolio_Multifile.zip
+
+      - name: Replace old portfolio files
+        run: |
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name '.git' \
+            ! -name '.github' \
+            ! -name 'Suriya_Nateshkhanna_Portfolio_Multifile.zip' \
+            -exec rm -rf {} +
+          unzip -oq Suriya_Nateshkhanna_Portfolio_Multifile.zip -d .
+          rm Suriya_Nateshkhanna_Portfolio_Multifile.zip
+          test -f index.html
+          test -d assets
+          test -d css
+          test -d js
+
+      - name: Commit and push replacement
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "[portfolio-sync] Replace old portfolio with uploaded multi-file version"
+          git push
