@@ -1,4 +1,4 @@
-name: Deploy portfolio to GitHub Pages
+name: Deploy portfolio from the approved ZIP package
 
 on:
   push:
@@ -24,18 +24,34 @@ jobs:
       - name: Check out portfolio
         uses: actions/checkout@v4
 
-      - name: Verify static portfolio files
+      - name: Extract the approved portfolio ZIP
         run: |
-          test -f index.html
-          test -d assets
-          test -d css
-          test -d js
+          ZIP_FILE="Suriya_Portfolio_Final_Folder_Updated (3).zip"
+          test -f "$ZIP_FILE"
+          rm -rf _site package-extract
+          mkdir -p _site package-extract
+          unzip -q "$ZIP_FILE" -d package-extract
+          test -f package-extract/Suriya_Portfolio_Final_Folder/index.html
+          cp -a package-extract/Suriya_Portfolio_Final_Folder/. _site/
+          touch _site/.nojekyll
 
-      - name: Upload static portfolio
+      - name: Verify extracted website
+        run: |
+          test -f _site/index.html
+          test -d _site/assets
+          test -d _site/css
+          test -d _site/js
+          test -f _site/js/portfolio-data.js
+          test -f _site/js/portfolio-media.js
+          echo "Publishing ZIP contents:"
+          find _site -type f | sort
+          echo "Total files: $(find _site -type f | wc -l)"
+
+      - name: Upload extracted portfolio
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
