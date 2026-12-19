@@ -183,6 +183,7 @@ function renderWork() {
           `<button class="row" data-project="${p.slug}" aria-label="${projectLabel(p)}" data-pointer="View"><img src="${cardCover(p)}" alt=""><strong>${p.title}</strong><small>${p.type}</small><span>${p.year}</span></button>`,
       )
       .join("");
+    bindProjectTriggers(indexList);
     appear(indexList);
     return;
   }
@@ -194,7 +195,7 @@ function renderWork() {
     )
     .join("");
   tiles = $(".tile", rail);
-  $(".card-external", rail).forEach((link) => link.addEventListener("click", (event) => event.stopPropagation()));
+  bindProjectTriggers(rail);
   track.innerHTML = selected.map((p) => `<button aria-label="Show ${p.title}"></button>`).join("");
   $$("button", track).forEach(
     (b, i) =>
@@ -344,6 +345,18 @@ renderWork();
 let currentProject, pictureIndex;
 const closeButton = (label) =>
   `<button class="icon-btn" data-close aria-label="${label}"><svg aria-hidden="true"><use href="#cross"/></svg></button>`;
+function bindProjectTriggers(scope) {
+  $("[data-project]", scope).forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (skipClick) {
+        event.preventDefault();
+        return;
+      }
+      event.preventDefault();
+      openCase(button.dataset.project);
+    });
+  });
+}
 function openCase(slug) {
   const p = (currentProject = bySlug(slug));
   const i = projectOrder.indexOf(p),
@@ -369,6 +382,7 @@ function openCase(slug) {
     </div><div class="case-pics">${gallery}</div>
     <nav class="case-nav"><button data-project="${previous.slug}"><small>Previous project</small>${previous.title}</button><button data-project="${next.slug}"><small>Next project</small>${next.title}</button></nav>
   </article>`;
+  bindProjectTriggers(project);
   if (p.video) {
     const video = $("video", project),
       play = $(".play-overlay", project);
@@ -397,8 +411,6 @@ project.addEventListener("close", () => {
   if (!project.open) project.replaceChildren();
 });
 document.addEventListener("click", (event) => {
-  const tile = event.target.closest("[data-project]");
-  if (tile && !skipClick) openCase(tile.dataset.project);
   const img = event.target.closest("[data-pic]");
   if (img) showPicture(+img.dataset.pic);
 });
@@ -540,7 +552,7 @@ tabs.forEach(
         panels[j].hidden = i !== j;
       });
       appear(panels[i]);
-      if (i === 0) resizeField();
+      if (i === 0) startField();
     }),
 );
 const canvas = $("#field"),
@@ -601,18 +613,31 @@ function animateField(t) {
   drawLines();
   if (!reduced.matches) fieldFrame = requestAnimationFrame(animateField);
 }
-new IntersectionObserver(([e]) => {
-  fieldLive = e.isIntersecting;
-  if (fieldLive && !fieldFrame) {
-    resizeField();
-    animateField(performance.now());
-  }
-}).observe(canvas);
+function startField() {
+  if (!fw || !fh) resizeField();
+  fieldLive = true;
+  if (!fieldFrame) animateField(performance.now());
+}
+function stopField() {
+  fieldLive = false;
+  if (fieldFrame) cancelAnimationFrame(fieldFrame);
+  fieldFrame = 0;
+}
+if ("IntersectionObserver" in window) {
+  const fieldObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) startField();
+    else stopField();
+  });
+  fieldObserver.observe(canvas);
+} else {
+  startField();
+}
 window.addEventListener("resize", resizeField);
 canvas.onpointermove = (e) => {
+  if (!fw || !fh) resizeField();
   const r = canvas.getBoundingClientRect();
-  tx = (e.clientX - r.left) / fw;
-  ty = (e.clientY - r.top) / fh;
+  tx = clamp((e.clientX - r.left) / Math.max(r.width, 1), 0, 1);
+  ty = clamp((e.clientY - r.top) / Math.max(r.height, 1), 0, 1);
   manual = true;
   if (!fieldFrame) animateField(e.timeStamp);
 };
