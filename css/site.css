@@ -2759,3 +2759,63 @@ blockquote {
     vertical-align: middle;
   }
 }
+
+
+/* Project-card visibility refinement */
+.tile {
+  text-align: left;
+}
+.card-img {
+  aspect-ratio: 1.48;
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  box-shadow: 0 14px 34px #10152212;
+}
+.card-img img {
+  transform: translate3d(var(--cx, 0%), var(--cy, 0%), 0) scale(1.025);
+}
+.tile:hover .card-img img,
+.tile:focus-visible .card-img img {
+  scale: 1.045;
+}
+.caption {
+  align-items: flex-start;
+  padding-top: 1rem;
+  min-height: 5.4rem;
+}
+.caption > span:first-child {
+  display: grid;
+  gap: 0.35rem;
+}
+.caption strong {
+  display: block;
+  font-size: clamp(1.45rem, 2vw, 2.8rem);
+  line-height: 1.08;
+}
+.caption small {
+  margin-top: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+}
+.caption > span:last-child {
+  flex: none;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.25rem;
+}
+.video-unavailable {
+  display: grid;
+  min-height: 220px;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+  color: #fff;
+  background: #17191f;
+}
+@media (max-width: 760px) {
+  .card-img {
+    aspect-ratio: 1.4;
+  }
+  .caption {
+    min-height: 4.5rem;
+  }
+}
