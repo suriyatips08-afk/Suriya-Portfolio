@@ -5,7 +5,7 @@ const owner = {
   email: "suriyanatesh0406@gmail.com",
   linkedin: "https://www.linkedin.com/in/suriya-natesh",
   behance: "https://www.behance.net/suriyanatesh0406",
-  resumePath: "media/SuriyaNateshkhanna_Resume.pdf",
+  resumePath: "Suriya_N - UIUX Design Resume (1).pdf",
   introduction:
     "I am a UI/UX designer interested in making digital products feel clear, useful, and considered. My background in visual communication and game design shapes how I think about interaction, information, and the systems behind an experience. I enjoy moving between research, interface design, prototyping, and visual storytelling to turn complex ideas into experiences people can navigate with confidence.",
   philosophy:
@@ -45,6 +45,8 @@ const image = (name) => `media/${name}`;
 const projects = [
   {
     slug: "colonial-parkway",
+    externalUrl: "Artboard%202_merged.pdf",
+    externalLabel: "View Colonial Parkway project PDF",
     number: "01",
     title: "Colonial Parkway",
     type: "2D Image Sequence",
