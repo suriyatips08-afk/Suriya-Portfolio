@@ -5,7 +5,7 @@ const owner = {
   email: "suriyanatesh0406@gmail.com",
   linkedin: "https://www.linkedin.com/in/suriya-natesh",
   behance: "https://www.behance.net/suriyanatesh0406",
-  resumePath: "media/Suriya_N_UIUX_Design_Resume.pdf",
+  resumePath: "media/SuriyaNateshkhanna_Resume.pdf",
   introduction:
     "I am a UI/UX designer interested in making digital products feel clear, useful, and considered. My background in visual communication and game design shapes how I think about interaction, information, and the systems behind an experience. I enjoy moving between research, interface design, prototyping, and visual storytelling to turn complex ideas into experiences people can navigate with confidence.",
   philosophy:
