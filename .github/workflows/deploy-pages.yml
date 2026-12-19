@@ -79,6 +79,7 @@ jobs:
           assert old_script in html, "portfolio-data.js script tag missing"
           html = html.replace(old_script, f'src="js/portfolio-data.js?v={__import__("os").environ["GITHUB_SHA"]}"', 1)
           index_path.write_text(html, encoding="utf-8")
+          PY
           touch _site/.nojekyll
 
       - name: Verify extracted website
@@ -101,6 +102,10 @@ jobs:
           grep -F 'externalLabel: "Open PayPal project file in Figma"' _site/js/portfolio-data.js
           grep -F 'video: image("paypal-redesign.mp4")' _site/js/portfolio-data.js
           grep -F 'js/portfolio-data.js?v=' _site/index.html
+          grep -F 'mediaHosts' _site/js/site.js
+          grep -F 'linkHosts' _site/js/site.js
+          node --check _site/js/site.js
+          node --check _site/js/theme-init.js
           echo "Publishing ZIP contents:"
           find _site -type f | sort
           echo "Total files: $(find _site -type f | wc -l)"
