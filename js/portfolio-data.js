@@ -5,7 +5,7 @@ const owner = {
   email: "suriyanatesh0406@gmail.com",
   linkedin: "https://www.linkedin.com/in/suriya-natesh",
   behance: "https://www.behance.net/suriyanatesh0406",
-  resumePath: "media/SuriyaNateshkhanna_Resume.pdf",
+  resumePath: "media/Suriya_N_UIUX_Design_Resume.pdf",
   introduction:
     "I am a UI/UX designer interested in making digital products feel clear, useful, and considered. My background in visual communication and game design shapes how I think about interaction, information, and the systems behind an experience. I enjoy moving between research, interface design, prototyping, and visual storytelling to turn complex ideas into experiences people can navigate with confidence.",
   philosophy:
@@ -90,7 +90,7 @@ const projects = [
       alt: `Sanamahi's Blade world-design screenshot ${index + 1}`,
     })),
     externalUrl:
-      "https://www.figma.com/design/hHfKqUqVoBnFz1GjURHcHe/sanamahi-s-blade?node-id=0-1&t=AhUZQgv73tqYsaQJ-1",
+      "https://www.figma.com/design/hHfKqUqVoBnFz1GjURHcHe/sanamahi-s-blade?node-id=1-883&t=KcccFnerMHS8bLak-0",
     externalLabel: "Explore the Sanamahi's Blade UI/UX design in Figma",
   },
   {
@@ -131,7 +131,7 @@ const projects = [
       "The existing case-study description presents a dashboard system with guided navigation, simplified security language, and action-focused UI patterns.",
     externalUrl:
       "https://www.behance.net/gallery/245192395/ZENON-Cybersecurity-Monitoring-App-UIUX-Case-Study",
-    externalLabel: "View the original Zenon case study",
+    externalLabel: "View the Zenon UI/UX case study on Behance",
   },
   {
     slug: "life-below-water",
