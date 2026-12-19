@@ -379,12 +379,11 @@ function openCase(slug) {
     video.onplay = () => (play.hidden = true);
     video.onerror = () => {
       play.hidden = true;
-      const link = document.createElement("a");
-      link.href = uri(p.video);
-      link.download = p.video.split("/").pop();
-      link.className = "pill";
-      link.textContent = "Download video";
-      video.replaceWith(link);
+      const notice = document.createElement("p");
+      notice.className = "video-unavailable";
+      notice.setAttribute("role", "status");
+      notice.textContent = "Video preview is temporarily unavailable. Please check back soon.";
+      video.replaceWith(notice);
     };
     video.onended = () => (play.hidden = false);
   }
