@@ -33,10 +33,10 @@ jobs:
           unzip -q "$ZIP_FILE" -d package-extract
           test -f package-extract/Suriya_Portfolio_Final_Folder/index.html
           cp -a package-extract/Suriya_Portfolio_Final_Folder/. _site/
-          # Change only the PayPal case-study CTA. The walkthrough video remains embedded separately.
+          # Change only the PayPal case-study CTA. Keep the walkthrough video unchanged.
           python3 - <<'PY'
           from pathlib import Path
-          import re
+          import os
 
           data_path = Path("_site/js/portfolio-data.js")
           source = data_path.read_text(encoding="utf-8")
@@ -47,14 +47,13 @@ jobs:
           figma_url = "https://www.figma.com/design/3BgloHiv4VjeJXRCKcuzar/Untitled?m=auto&t=QowOAHKgN1WF15jt-6"
           assert 'video: image("paypal-redesign.mp4"),' in block, "PayPal walkthrough video field missing"
 
-          lines = block.splitlines()
-          found_url = found_label = False
           updated = []
-          for line in lines:
-              if re.match(r"^\\s*externalUrl:", line):
+          found_url = found_label = False
+          for line in block.splitlines():
+              if line.lstrip().startswith("externalUrl:"):
                   line = f'    externalUrl: "{figma_url}",'
                   found_url = True
-              elif re.match(r"^\\s*externalLabel:", line):
+              elif line.lstrip().startswith("externalLabel:"):
                   line = '    externalLabel: "Open PayPal project file in Figma",'
                   found_label = True
               updated.append(line)
@@ -64,7 +63,7 @@ jobs:
           if not found_label:
               updated.append('    externalLabel: "Open PayPal project file in Figma",')
 
-          new_block = "\\n".join(updated)
+          new_block = "\n".join(updated)
           source = source[:start] + new_block + source[end:]
           data_path.write_text(source, encoding="utf-8")
 
@@ -75,19 +74,13 @@ jobs:
           assert figma_url in check_block
           assert 'externalLabel: "Open PayPal project file in Figma",' in check_block
           assert 'video: image("paypal-redesign.mp4"),' in check_block
-          PY
 
-          # Bust only the portfolio data script cache so the updated PayPal label/target loads immediately.
-          python3 - <<'PY'
-          from pathlib import Path
-          import os, re
-          p = Path("_site/index.html")
-          html = p.read_text(encoding="utf-8")
-          html, count = re.subn(r'(<script[^>]+src=["\\']js/portfolio-data\\.js)(?:\\?[^"\\']*)?(["\\'])',
-                                lambda m: m.group(1) + "?v=" + os.environ["GITHUB_SHA"] + m.group(2),
-                                html, count=1)
-          assert count == 1, "Could not locate portfolio-data.js script tag for cache busting"
-          p.write_text(html, encoding="utf-8")
+          index_path = Path("_site/index.html")
+          html = index_path.read_text(encoding="utf-8")
+          old_script = 'src="js/portfolio-data.js"'
+          assert old_script in html, "portfolio-data.js script tag missing"
+          html = html.replace(old_script, f'src="js/portfolio-data.js?v={os.environ["GITHUB_SHA"]}"', 1)
+          index_path.write_text(html, encoding="utf-8")
           PY
           touch _site/.nojekyll
 
