@@ -173,6 +173,9 @@ const projects = [
       "Craft an emotionally driven cinematic that balances narrative pacing, visual clarity, and atmosphere.",
     solution:
       "The existing project description highlights scene composition, lighting rhythm, and edit timing as elements of its visual mood arc.",
+    video: "https://media.githubusercontent.com/media/suriyatips08-afk/Suriya-Portfolio/9643755a2beb0db4af2dc8855f72a30c188ee83b/requim%20for%20the%20endgame.mp4",
+    externalUrl: "https://github.com/suriyatips08-afk/Suriya-Portfolio/blob/9643755a2beb0db4af2dc8855f72a30c188ee83b/requim%20for%20the%20endgame.mp4",
+    externalLabel: "Open the original Requiem for the Endgame video",
   },
 ];
 
