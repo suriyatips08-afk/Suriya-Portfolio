@@ -33,6 +33,27 @@ jobs:
           unzip -q "$ZIP_FILE" -d package-extract
           test -f package-extract/Suriya_Portfolio_Final_Folder/index.html
           cp -a package-extract/Suriya_Portfolio_Final_Folder/. _site/
+          # Change only the PayPal case-study CTA target. Keep its embedded walkthrough video unchanged.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path("_site/js/portfolio-data.js")
+          source = path.read_text(encoding="utf-8")
+          start = source.index('slug: "paypal-redesign"')
+          end = source.index('  },', start)
+          block = source[start:end]
+
+          old_url = 'externalUrl: image("paypal-redesign.mp4"),'
+          old_label = 'externalLabel: "Watch the PayPal redesign walkthrough",'
+          assert block.count(old_url) == 1, "Expected exactly one PayPal CTA URL"
+          assert block.count(old_label) == 1, "Expected exactly one PayPal CTA label"
+          assert block.count('video: image("paypal-redesign.mp4"),') == 1, "PayPal walkthrough video field missing"
+
+          block = block.replace(old_url, 'externalUrl: "https://www.figma.com/design/3BgloHiv4VjeJXRCKcuzar/Untitled?m=auto&t=QowOAHKgN1WF15jt-6",')
+          block = block.replace(old_label, 'externalLabel: "Open PayPal project in Figma",')
+          path.write_text(source[:start] + block + source[end:], encoding="utf-8")
+          PY
           touch _site/.nojekyll
 
       - name: Verify extracted website
