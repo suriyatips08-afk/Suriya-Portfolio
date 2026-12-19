@@ -113,6 +113,8 @@ const projects = [
     solution:
       "The existing project description highlights a redesigned visual system and interaction flow with clearer hierarchy, focused CTA states, and cleaner spacing patterns in Figma and Photoshop.",
     video: image("paypal-redesign.mp4"),
+    externalUrl: image("paypal-redesign.mp4"),
+    externalLabel: "Watch the PayPal redesign walkthrough",
   },
   {
     slug: "zenon",
