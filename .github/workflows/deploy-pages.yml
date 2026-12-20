@@ -34,6 +34,32 @@ jobs:
           SITE_ROOT="package-extract/Suriya_Portfolio_Final_Folder"
           test -f "$SITE_ROOT/index.html"
           cp -a "$SITE_ROOT/." _site/
+          # Make only the requested PayPal CTA destination change and include its PDF.
+          cp poster_compressed.pdf _site/poster_compressed.pdf
+          python3 - <<'PY'
+          from pathlib import Path
+
+          data_path = Path("_site/js/portfolio-data.js")
+          data = data_path.read_text(encoding="utf-8")
+          start = data.index('slug: "paypal-redesign"')
+          end = data.index('  },', start)
+          block = data[start:end]
+          old_url = 'externalUrl: image("paypal-redesign.mp4"),'
+          new_url = 'externalUrl: "poster_compressed.pdf",'
+          if block.count(old_url) != 1:
+              raise SystemExit("Expected exactly one PayPal walkthrough CTA target")
+          if 'video: image("paypal-redesign.mp4"),' not in block:
+              raise SystemExit("PayPal preview video field is missing")
+          block = block.replace(old_url, new_url, 1)
+          data_path.write_text(data[:start] + block + data[end:], encoding="utf-8")
+          assert 'externalUrl: "poster_compressed.pdf",' in block
+          assert 'externalLabel: "Watch the PayPal redesign walkthrough",' in block
+          assert 'video: image("paypal-redesign.mp4"),' in block
+          PY
+          test -f _site/poster_compressed.pdf
+          grep -F 'externalUrl: "poster_compressed.pdf"' _site/js/portfolio-data.js
+          grep -F 'externalLabel: "Watch the PayPal redesign walkthrough"' _site/js/portfolio-data.js
+          grep -F 'video: image("paypal-redesign.mp4")' _site/js/portfolio-data.js
           touch _site/.nojekyll
           test -f _site/index.html
           echo "Publishing files from: $SITE_ROOT"
