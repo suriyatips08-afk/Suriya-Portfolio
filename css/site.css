@@ -2786,7 +2786,7 @@ blockquote {
   transform: translate3d(var(--cx, 0%), var(--cy, 0%), 0) scale(1.025);
 }
 .tile:hover .card-img img,
-.tile:focus-visible .card-img img {
+.tile-open:focus-visible .card-img img {
   scale: 1.045;
 }
 .caption {
@@ -2832,6 +2832,12 @@ blockquote {
   }
 }
 
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
 
 /* Visible project resource links */
 .card-external {

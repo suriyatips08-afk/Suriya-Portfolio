@@ -190,20 +190,24 @@ function renderWork() {
   const display = selected.length > 1 && selected.length < 4 ? selected.concat(selected) : selected;
   rail.innerHTML = display
     .map((p) => {
+      const projectFileCta =
+        p.slug === "paypal-redesign" && p.externalUrl
+          ? `<a class="card-external project-file-cta" href="${uri(p.externalUrl)}" target="_blank" rel="noopener noreferrer">${p.externalLabel || "Open project file"}</a>`
+          : "";
       const caseStudyCta =
         p.slug === "paypal-redesign" && p.cardCtaUrl
-          ? `<a class="card-external" href="${p.cardCtaUrl}" target="_blank" rel="noopener noreferrer">${p.cardCtaLabel || "View case study"}</a>`
+          ? `<a class="card-external case-study-cta" href="${p.cardCtaUrl}" target="_blank" rel="noopener noreferrer">${p.cardCtaLabel || "View case study"}</a>`
           : "";
       return `<article class="tile" data-pointer="View">
         <button class="tile-open" type="button" data-project="${p.slug}" aria-label="${projectLabel(p)}">
           <span class="card-img ${p.slug}"><img src="${cardCover(p)}" alt="${fullAlt(p)}" draggable="false"></span>
           <span class="caption"><span><strong>${p.title}</strong><small>${p.type}</small></span><span>${p.year}</span></span>
         </button>
-        ${caseStudyCta}
+        ${projectFileCta || caseStudyCta ? `<div class="card-actions">${projectFileCta}${caseStudyCta}</div>` : ""}
       </article>`;
     })
     .join("");
-  tiles = $(".tile", rail);
+  tiles = $$(".tile", rail);
   bindProjectTriggers(rail);
   track.innerHTML = selected.map((p) => `<button aria-label="Show ${p.title}"></button>`).join("");
   $$("button", track).forEach(
@@ -247,8 +251,10 @@ function paintRail() {
     tile.style.setProperty("--cx", (reduced.matches ? 0 : clamp(-delta * 3.5, -4, 4)) + "%");
     const active = delta >= -0.5 && delta < 0.5;
     const openButton = $(".tile-open", tile);
-    const caseStudyLink = $(".card-external", tile);
+    const projectFileLink = $(".project-file-cta", tile);
+    const caseStudyLink = $(".case-study-cta", tile);
     if (openButton) openButton.tabIndex = active ? 0 : -1;
+    if (projectFileLink) projectFileLink.tabIndex = active ? 0 : -1;
     if (caseStudyLink) caseStudyLink.tabIndex = active ? 0 : -1;
     tile.setAttribute("aria-hidden", String(delta <= -0.96 || delta > 1.94));
   });

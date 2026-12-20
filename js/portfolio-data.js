@@ -113,8 +113,8 @@ const projects = [
     solution:
       "The existing project description highlights a redesigned visual system and interaction flow with clearer hierarchy, focused CTA states, and cleaner spacing patterns in Figma and Photoshop.",
     video: image("paypal-redesign.mp4"),
-    externalUrl: image("paypal-redesign.mp4"),
-    externalLabel: "Watch the PayPal redesign walkthrough",
+    externalUrl: "https://www.figma.com/design/3BgloHiv4VjeJXRCKcuzar/Untitled?m=auto&t=QowOAHKgN1WF15jt-6",
+    externalLabel: "Open PayPal project file in Figma",
     cardCtaUrl: "poster_compressed.pdf",
     cardCtaLabel: "View PayPal case study",
   },
