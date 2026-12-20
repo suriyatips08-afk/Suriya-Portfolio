@@ -115,6 +115,8 @@ const projects = [
     video: image("paypal-redesign.mp4"),
     externalUrl: image("paypal-redesign.mp4"),
     externalLabel: "Watch the PayPal redesign walkthrough",
+    cardCtaUrl: "poster_compressed.pdf",
+    cardCtaLabel: "View PayPal case study",
   },
   {
     slug: "zenon",

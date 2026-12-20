@@ -189,10 +189,19 @@ function renderWork() {
   }
   const display = selected.length > 1 && selected.length < 4 ? selected.concat(selected) : selected;
   rail.innerHTML = display
-    .map(
-      (p) =>
-        `<button class="tile" data-project="${p.slug}" aria-label="${projectLabel(p)}" data-pointer="View"><span class="card-img ${p.slug}"><img src="${cardCover(p)}" alt="${fullAlt(p)}" draggable="false"></span><span class="caption"><span><strong>${p.title}</strong><small>${p.type}</small></span><span>${p.year}</span></span></button>`,
-    )
+    .map((p) => {
+      const caseStudyCta =
+        p.slug === "paypal-redesign" && p.cardCtaUrl
+          ? `<a class="card-external" href="${p.cardCtaUrl}" target="_blank" rel="noopener noreferrer">${p.cardCtaLabel || "View case study"}</a>`
+          : "";
+      return `<article class="tile" data-pointer="View">
+        <button class="tile-open" type="button" data-project="${p.slug}" aria-label="${projectLabel(p)}">
+          <span class="card-img ${p.slug}"><img src="${cardCover(p)}" alt="${fullAlt(p)}" draggable="false"></span>
+          <span class="caption"><span><strong>${p.title}</strong><small>${p.type}</small></span><span>${p.year}</span></span>
+        </button>
+        ${caseStudyCta}
+      </article>`;
+    })
     .join("");
   tiles = $(".tile", rail);
   bindProjectTriggers(rail);
@@ -237,7 +246,10 @@ function paintRail() {
     tile.style.transform = `translate3d(${dx}px,0,0) rotateY(${bank * -5}deg) scale(${1 - Math.abs(bank) * 0.035})`;
     tile.style.setProperty("--cx", (reduced.matches ? 0 : clamp(-delta * 3.5, -4, 4)) + "%");
     const active = delta >= -0.5 && delta < 0.5;
-    tile.tabIndex = active ? 0 : -1;
+    const openButton = $(".tile-open", tile);
+    const caseStudyLink = $(".card-external", tile);
+    if (openButton) openButton.tabIndex = active ? 0 : -1;
+    if (caseStudyLink) caseStudyLink.tabIndex = active ? 0 : -1;
     tile.setAttribute("aria-hidden", String(delta <= -0.96 || delta > 1.94));
   });
 }

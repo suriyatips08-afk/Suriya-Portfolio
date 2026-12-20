@@ -1046,6 +1046,18 @@ em {
   user-select: none;
   -webkit-user-select: none;
 }
+.tile-open {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
 .card-img {
   aspect-ratio: 1.72;
   display: block;
@@ -1083,7 +1095,7 @@ em {
 .colonial-parkway img {
   object-fit: contain;
 }
-.tile:focus-visible .card-img,
+.tile-open:focus-visible .card-img,
 .tile:hover .card-img {
   transform: perspective(1200px) rotateY(var(--rx, 0deg)) rotateX(var(--ry, 0deg));
 }
