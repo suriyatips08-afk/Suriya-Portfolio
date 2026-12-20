@@ -55,7 +55,8 @@ jobs:
           assert 'cardCtaUrl: "poster_compressed.pdf",' in block
           assert 'cardCtaLabel: "View PayPal case study",' in block
           assert 'video: image("paypal-redesign.mp4"),' in block
-          assert 'externalUrl: image("paypal-redesign.mp4"),' in block
+          assert 'externalUrl: "https://www.figma.com/design/3BgloHiv4VjeJXRCKcuzar/Untitled?m=auto&t=QowOAHKgN1WF15jt-6",' in block
+          assert 'externalLabel: "Open PayPal project file in Figma",' in block
           assert (site / "poster_compressed.pdf").is_file()
 
           index_path = site / "index.html"
