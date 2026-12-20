@@ -38,16 +38,8 @@ jobs:
           cp js/portfolio-data.js _site/js/portfolio-data.js
           cp css/site.css _site/css/site.css
           cp poster_compressed.pdf _site/poster_compressed.pdf
-          # Decode and apply the versioned security hardening script.
-          python3 - <<'PY'
-          import base64
-          import zlib
-          from pathlib import Path
-
-          encoded = Path("scripts/harden-portfolio.py.zlib.b64").read_bytes()
-          Path("scripts/harden-portfolio.py").write_bytes(zlib.decompress(base64.b64decode(encoded)))
-          PY
-          python3 scripts/harden-portfolio.py _site
+          # Keep this deploy focused on the requested PayPal card/PDF update.
+          # Security hardening is a separate change and is not run by this workflow.
 
           # Check the PayPal PDF CTA and cache-bust the updated project data.
           python3 - <<'PY'
@@ -86,11 +78,6 @@ jobs:
           test -d _site/js
           test -f _site/js/portfolio-data.js
           test -f _site/js/portfolio-media.js
-          test -f _site/js/theme-init.js
-          grep -F 'Content-Security-Policy' _site/index.html
-          grep -F 'name="_honey"' _site/index.html
-          ! grep -F 'name="_captcha" value="false"' _site/index.html
-          ! grep -E '<script([[:space:]]|>)' _site/index.html
           test -f _site/poster_compressed.pdf
           grep -F 'cardCtaUrl: "poster_compressed.pdf"' _site/js/portfolio-data.js
           grep -F 'cardCtaLabel: "View PayPal case study"' _site/js/portfolio-data.js
@@ -99,7 +86,6 @@ jobs:
           grep -F 'card-external' _site/js/site.js
           grep -F 'js/portfolio-data.js?v=' _site/index.html
           node --check _site/js/site.js
-          node --check _site/js/theme-init.js
           echo "Publishing ZIP contents:"
           find _site -type f | sort
           echo "Total files: $(find _site -type f | wc -l)"
