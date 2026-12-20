@@ -1046,18 +1046,6 @@ em {
   user-select: none;
   -webkit-user-select: none;
 }
-.tile-open {
-  display: block;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
 .card-img {
   aspect-ratio: 1.72;
   display: block;
@@ -1095,7 +1083,7 @@ em {
 .colonial-parkway img {
   object-fit: contain;
 }
-.tile-open:focus-visible .card-img,
+.tile:focus-visible .card-img,
 .tile:hover .card-img {
   transform: perspective(1200px) rotateY(var(--rx, 0deg)) rotateX(var(--ry, 0deg));
 }
@@ -2786,7 +2774,7 @@ blockquote {
   transform: translate3d(var(--cx, 0%), var(--cy, 0%), 0) scale(1.025);
 }
 .tile:hover .card-img img,
-.tile-open:focus-visible .card-img img {
+.tile:focus-visible .card-img img {
   scale: 1.045;
 }
 .caption {
@@ -2832,12 +2820,6 @@ blockquote {
   }
 }
 
-
-.card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-}
 
 /* Visible project resource links */
 .card-external {

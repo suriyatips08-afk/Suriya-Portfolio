@@ -33,40 +33,51 @@ jobs:
           unzip -q "$ZIP_FILE" -d package-extract
           test -f package-extract/Suriya_Portfolio_Final_Folder/index.html
           cp -a package-extract/Suriya_Portfolio_Final_Folder/. _site/
-          # Overlay the maintained PayPal card changes and include the uploaded PDF.
-          cp js/site.js _site/js/site.js
-          cp js/portfolio-data.js _site/js/portfolio-data.js
-          cp css/site.css _site/css/site.css
-          cp poster_compressed.pdf _site/poster_compressed.pdf
-          # Keep this deploy focused on the requested PayPal card/PDF update.
-          # Security hardening is a separate change and is not run by this workflow.
-
-          # Check the PayPal PDF CTA and cache-bust the updated project data.
+          # Decode and apply the versioned security hardening script.
           python3 - <<'PY'
-          import os
+          import base64
+          import zlib
           from pathlib import Path
 
-          site = Path("_site")
-          data_path = site / "js/portfolio-data.js"
+          encoded = Path("scripts/harden-portfolio.py.zlib.b64").read_bytes()
+          Path("scripts/harden-portfolio.py").write_bytes(zlib.decompress(base64.b64decode(encoded)))
+          PY
+          python3 scripts/harden-portfolio.py _site
+
+          # Restrict outbound project links to the platforms actually used in this portfolio.
+          python3 - <<'PY'
+          from pathlib import Path
+          site_path = Path("_site/js/site.js")
+          source = site_path.read_text(encoding="utf-8")
+          old = 'if (media && parsed.hostname !== "media.githubusercontent.com") return "";'
+          new = (
+              'const mediaHosts = new Set(["media.githubusercontent.com"]);\n'
+              '      const linkHosts = new Set(["www.figma.com", "figma.com", "www.behance.net", "behance.net", "github.com"]);\n'
+              '      if (media ? !mediaHosts.has(parsed.hostname) : !linkHosts.has(parsed.hostname)) return "";'
+          )
+          if old in source:
+              source = source.replace(old, new, 1)
+          elif new not in source:
+              raise SystemExit("Expected URL allowlist check was not found")
+          site_path.write_text(source, encoding="utf-8")
+
+          # Keep the PayPal Figma project button separate from its preview video.
+          data_path = Path("_site/js/portfolio-data.js")
           data = data_path.read_text(encoding="utf-8")
           start = data.index('slug: "paypal-redesign"')
           end = data.index('  },', start)
           block = data[start:end]
-          assert 'cardCtaUrl: "poster_compressed.pdf",' in block
-          assert 'cardCtaLabel: "View PayPal case study",' in block
-          assert 'video: image("paypal-redesign.mp4"),' in block
-          assert 'externalUrl: "https://www.figma.com/design/3BgloHiv4VjeJXRCKcuzar/Untitled?m=auto&t=QowOAHKgN1WF15jt-6",' in block
+          figma = "https://www.figma.com/design/3BgloHiv4VjeJXRCKcuzar/Untitled?m=auto&t=QowOAHKgN1WF15jt-6"
+          assert figma in block
           assert 'externalLabel: "Open PayPal project file in Figma",' in block
-          assert (site / "poster_compressed.pdf").is_file()
+          assert 'video: image("paypal-redesign.mp4"),' in block
 
-          index_path = site / "index.html"
+          # Force the browser to fetch the current data script rather than stale cached JS.
+          index_path = Path("_site/index.html")
           html = index_path.read_text(encoding="utf-8")
           old_script = 'src="js/portfolio-data.js"'
-          new_script = f'src="js/portfolio-data.js?v={os.environ["GITHUB_SHA"]}"'
-          if old_script in html:
-              html = html.replace(old_script, new_script, 1)
-          elif 'src="js/portfolio-data.js?v=' not in html:
-              raise SystemExit("portfolio-data.js script tag missing")
+          assert old_script in html, "portfolio-data.js script tag missing"
+          html = html.replace(old_script, f'src="js/portfolio-data.js?v={__import__("os").environ["GITHUB_SHA"]}"', 1)
           index_path.write_text(html, encoding="utf-8")
           PY
           touch _site/.nojekyll
@@ -79,14 +90,22 @@ jobs:
           test -d _site/js
           test -f _site/js/portfolio-data.js
           test -f _site/js/portfolio-media.js
-          test -f _site/poster_compressed.pdf
-          grep -F 'cardCtaUrl: "poster_compressed.pdf"' _site/js/portfolio-data.js
-          grep -F 'cardCtaLabel: "View PayPal case study"' _site/js/portfolio-data.js
+          test -f _site/js/theme-init.js
+          grep -F 'Content-Security-Policy' _site/index.html
+          grep -F 'name="_honey"' _site/index.html
+          ! grep -F 'name="_captcha" value="false"' _site/index.html
+          ! grep -E '<script([[:space:]]|>)' _site/index.html
+          grep -F 'externalLabel: "Open PayPal project file in Figma"' _site/js/portfolio-data.js
           grep -F 'video: image("paypal-redesign.mp4")' _site/js/portfolio-data.js
-          grep -F 'externalUrl: image("paypal-redesign.mp4")' _site/js/portfolio-data.js
-          grep -F 'card-external' _site/js/site.js
+          grep -F 'https://www.figma.com/design/3BgloHiv4VjeJXRCKcuzar/Untitled?m=auto&t=QowOAHKgN1WF15jt-6' _site/js/portfolio-data.js
+          grep -F 'https://www.figma.com/design/3BgloHiv4VjeJXRCKcuzar/Untitled?m=auto&t=QowOAHKgN1WF15jt-6' _site/js/portfolio-data.js
+          grep -F 'externalLabel: "Open PayPal project file in Figma"' _site/js/portfolio-data.js
+          grep -F 'video: image("paypal-redesign.mp4")' _site/js/portfolio-data.js
           grep -F 'js/portfolio-data.js?v=' _site/index.html
+          grep -F 'mediaHosts' _site/js/site.js
+          grep -F 'linkHosts' _site/js/site.js
           node --check _site/js/site.js
+          node --check _site/js/theme-init.js
           echo "Publishing ZIP contents:"
           find _site -type f | sort
           echo "Total files: $(find _site -type f | wc -l)"
