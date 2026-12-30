@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "Suriya-Portfolio-Compact.zip"
+      - ".github/workflows/import-compact-portfolio.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
