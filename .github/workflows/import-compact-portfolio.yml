@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "Suriya-Portfolio-Compact.zip"
+      - "Suriya-Portfolio compact.zip"
       - ".github/workflows/import-compact-portfolio.yml"
   workflow_dispatch:
 
@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ZIP_FILE="Suriya-Portfolio-Compact.zip"
+          ZIP_FILE="Suriya-Portfolio compact.zip"
           test -f "$ZIP_FILE"
           mkdir -p /tmp/portfolio
           unzip -q "$ZIP_FILE" -d /tmp/portfolio
