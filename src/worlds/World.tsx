@@ -2,6 +2,10 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { finishWorld, gameLink, type WorldInfo } from './progress'
 import './water/water.css'
 
+// Keep the imports separate so Vite only preloads the chosen renderer's dependencies.
+const loadFlat = () => import('./flat')
+const loadReef3D = () => import('./water/render')
+
 const loaders = [
   () => import('./wallet'),
   () => import('./balance'),
@@ -44,14 +48,14 @@ export function World({
       if (!load || !play) {
         const [{ DiveScreen }, { renderDive }] = await Promise.all([
           import('./water/Water'),
-          flat ? import('./flat') : import('./water/render'),
+          flat ? loadFlat() : loadReef3D(),
         ])
         if (active) set(<DiveScreen second={second} render={renderDive} flat={flat} />)
       } else if (flat) {
         const [{ Player, artwork }, { play: spec }, { renderFlat }] = await Promise.all([
           import('./Player'),
           play(),
-          import('./flat'),
+          loadFlat(),
         ])
         const images = await artwork(spec.assets, second)
         if (active)

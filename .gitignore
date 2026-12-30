@@ -1,9 +1,0 @@
-node_modules/
-dist/
-pages/
-.sites-runtime/
-test-results/
-playwright-report/
-.DS_Store
-.env
-.env.*
