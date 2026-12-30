@@ -1,8 +1,10 @@
-name: Deploy portfolio from the approved ZIP package
+name: Build and deploy the portfolio
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "Suriya-Portfolio-Compact.zip"
   workflow_dispatch:
 
 permissions:
@@ -20,58 +22,40 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Check out portfolio
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
-      - name: Publish the contents of the approved portfolio ZIP
-        run: |
-          ZIP_FILE="Suriya_Portfolio_Final_Folder_Updated (3).zip"
-          test -f "$ZIP_FILE"
-          rm -rf _site package-extract
-          mkdir -p _site package-extract
-          unzip -q "$ZIP_FILE" -d package-extract
-          SITE_ROOT="package-extract/Suriya_Portfolio_Final_Folder"
-          test -f "$SITE_ROOT/index.html"
-          cp -a "$SITE_ROOT/." _site/
-          # Make only the requested PayPal CTA destination change and include its PDF.
-          cp poster_compressed.pdf _site/poster_compressed.pdf
-          python3 - <<'PY'
-          from pathlib import Path
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
 
-          data_path = Path("_site/js/portfolio-data.js")
-          data = data_path.read_text(encoding="utf-8")
-          start = data.index('slug: "paypal-redesign"')
-          end = data.index('  },', start)
-          block = data[start:end]
-          old_url = 'externalUrl: image("paypal-redesign.mp4"),'
-          new_url = 'externalUrl: "poster_compressed.pdf",'
-          if block.count(old_url) != 1:
-              raise SystemExit("Expected exactly one PayPal walkthrough CTA target")
-          if 'video: image("paypal-redesign.mp4"),' not in block:
-              raise SystemExit("PayPal preview video field is missing")
-          block = block.replace(old_url, new_url, 1)
-          data_path.write_text(data[:start] + block + data[end:], encoding="utf-8")
-          assert 'externalUrl: "poster_compressed.pdf",' in block
-          assert 'externalLabel: "Watch the PayPal redesign walkthrough",' in block
-          assert 'video: image("paypal-redesign.mp4"),' in block
-          PY
-          test -f _site/poster_compressed.pdf
-          grep -F 'externalUrl: "poster_compressed.pdf"' _site/js/portfolio-data.js
-          grep -F 'externalLabel: "Watch the PayPal redesign walkthrough"' _site/js/portfolio-data.js
-          grep -F 'video: image("paypal-redesign.mp4")' _site/js/portfolio-data.js
-          touch _site/.nojekyll
-          test -f _site/index.html
-          echo "Publishing files from: $SITE_ROOT"
-          echo "Total published files: $(find _site -type f | wc -l)"
-          echo "Published file listing:"
-          find _site -type f | sort
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Run project logic tests
+        run: node --experimental-strip-types --test tests/*.node.mjs
+
+      - name: Build GitHub Pages site
+        run: npm run build:pages
+
+      - name: Check production build
+        run: node tools/check-build.mjs pages
+
+      - name: Install browser test engines
+        run: npx playwright install --with-deps chromium firefox
+
+      - name: Run browser tests
+        run: npm test -- --workers=2
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-          path: _site
+          path: pages
 
       - name: Deploy to GitHub Pages
         id: deployment
