@@ -1,0 +1,320 @@
+html:has(.dive) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+body:has(.dive) .bar {
+  color: var(--paper);
+  background: #030b10;
+}
+body:has(.dive) .bar-inner {
+  border-color: #ffffff28;
+}
+body:has(.dive) .menu {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--paper);
+}
+.dive {
+  --sea: #030b10;
+  --foam: #afece4;
+  position: fixed;
+  z-index: 3;
+  inset: var(--nav) 0 0;
+  isolation: isolate;
+  overflow: hidden;
+  user-select: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  color: var(--paper);
+  background: radial-gradient(ellipse at 60% 12%, #609395, #014c6e 32%, #030b10 86%);
+}
+.dive-wait {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+}
+.dive-wait button {
+  margin-top: 16px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.dive > canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  opacity: 0;
+  transition: opacity var(--shift);
+}
+.dive[data-ready='true'] > canvas {
+  opacity: 1;
+}
+.dive > canvas:focus {
+  outline: none;
+}
+.dive > canvas:focus-visible {
+  outline: 2px solid #ff8d69;
+  outline-offset: -3px;
+}
+.dive:before,
+.dive:after {
+  content: '';
+  z-index: 1;
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(110px, 26%, 250px);
+  background: linear-gradient(180deg, #021018ef, transparent);
+}
+.dive:after {
+  inset: auto 0 0;
+  height: clamp(220px, 39%, 440px);
+  background: linear-gradient(0deg, #010a0ff7 3%, #03131dcc 44%, transparent);
+}
+.dive-head,
+.dive-hud {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+.dive-head {
+  inset: clamp(20px, 3.25vw, 44px) var(--gutter) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.dive-label,
+.dive-track,
+.dive-status {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.065em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.dive-label {
+  color: var(--foam);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dive-head h1 {
+  font: 650 clamp(1.55rem, 2.7vw, 3.6rem) / 1.06 var(--display);
+  margin-top: 8px;
+  letter-spacing: -0.045em;
+}
+.dive-tools,
+.dive-actions,
+.dive-pause-buttons,
+.dive-pause-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dive-tools button,
+.dive-actions button,
+.dive-status {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid #ffffff8c;
+  border-radius: 60px;
+  font-weight: 580;
+  background: #02151edb;
+  color: white;
+  pointer-events: auto;
+  transition:
+    color var(--ui),
+    background-color var(--ui),
+    transform var(--ui);
+}
+.dive-tools button:first-child {
+  width: 48px;
+  padding: 0;
+}
+.dive-tools button:hover,
+.dive-actions button:hover {
+  border-color: white;
+}
+.dive-actions button.dive-drive {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.dive-drive kbd {
+  border: 1px solid #091e2566;
+  border-radius: 5px;
+  font: 600 0.87rem var(--mono);
+  padding: 1px 6px;
+}
+.dive-actions button.dive-drive:active,
+.dive[data-stage='release'] .dive-drive {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(0.97);
+}
+.viewfinder {
+  pointer-events: none;
+  position: absolute;
+  inset: 45% auto auto 50%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 1px 3px #0007);
+  opacity: 0.86;
+}
+.dive[data-stage='fragment'] .viewfinder {
+  display: none;
+}
+.dive-hud {
+  inset: auto 0 max(22px, env(safe-area-inset-bottom)) 0;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+.dive-readout {
+  padding-inline: 18px;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px #02161d;
+}
+.dive-readout h2 {
+  font: 600 clamp(1.45rem, 2.25vw, 3.25rem) / 1.1 var(--display);
+  letter-spacing: -0.034em;
+}
+.dive-readout .dive-label {
+  justify-content: center;
+}
+.dive-readout .dive-label + h2 {
+  font-size: clamp(3.25rem, 6.35vw, 6.4rem);
+  margin: 4px 0 20px;
+}
+.dive-status {
+  border-color: transparent;
+  background: transparent;
+  color: var(--foam);
+  pointer-events: none;
+}
+.dive-track {
+  width: min(82vw, 440px);
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  color: #dcecee;
+  padding-top: 16px;
+  font-size: 0.765625rem;
+}
+.dive-track div {
+  height: 3px;
+  background: #fff5;
+  position: absolute;
+  inset: 4px 0 auto;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.dive-track i {
+  display: block;
+  position: absolute;
+  inset: 0;
+  transform: scaleX(var(--advance, 0));
+  transform-origin: left;
+  background: var(--accent);
+}
+.dive-pause {
+  width: min(480px, 92%);
+  color: var(--ink);
+}
+.dive-pause > div {
+  padding: clamp(20px, 3.5vw, 40px);
+}
+.dive-pause-title {
+  justify-content: space-between;
+}
+.dive-pause h2 {
+  font: 650 2.1rem var(--display);
+  letter-spacing: -0.045em;
+}
+.dive-pause p {
+  margin: 20px 0 24px;
+}
+.dive-pause-buttons {
+  flex-wrap: wrap;
+}
+.dive-pause-buttons .pill {
+  min-height: 44px;
+  font-size: 1rem;
+  padding: 9px 15px;
+}
+@media (max-width: 720px), (any-pointer: coarse) {
+  .dive-drive kbd {
+    display: none;
+  }
+  .dive-hud {
+    gap: 14px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .dive-head {
+    inset: 20px 16px auto;
+  }
+  .dive-head h1 {
+    font-size: clamp(1.13rem, 5.25vw, 1.8rem);
+    max-width: 12ch;
+  }
+  .dive-label {
+    font-size: 0.75rem;
+  }
+  .dive-actions,
+  .dive-tools {
+    gap: 8px;
+  }
+  .dive-tools button,
+  .dive-actions button {
+    padding: 9px 13px;
+    min-height: 44px;
+    letter-spacing: -0.025em;
+  }
+  .dive-tools button:first-child {
+    width: 44px;
+  }
+  .dive-skip {
+    white-space: nowrap;
+  }
+  .dive:after {
+    height: clamp(260px, 37%, 360px);
+  }
+}
+@media (max-height: 490px) {
+  .dive-head {
+    top: 12px;
+  }
+  .dive-head h1 {
+    margin: 0;
+    font-size: 1.38rem;
+  }
+  .dive-head .dive-label,
+  .dive-track {
+    display: none;
+  }
+  .dive-hud {
+    bottom: 12px;
+    gap: 10px;
+  }
+  .dive-readout h2 {
+    font-size: 1.25rem;
+  }
+  .dive-actions button,
+  .dive-status {
+    min-height: 44px;
+  }
+  .dive:after {
+    height: 148px;
+  }
+}

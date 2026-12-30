@@ -1,0 +1,40 @@
+{
+  "name": "suriya-editorial-portfolio",
+  "private": true,
+  "version": "7.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "build:pages": "npm run check && vite build --base=/Suriya-Portfolio/ --outDir=pages && node tools/legacy-links.mjs",
+    "preview": "vite preview",
+    "test": "playwright test",
+    "preview:pages": "vite preview --host 127.0.0.1 --port 4173 --strictPort --base /Suriya-Portfolio/ --outDir pages",
+    "test:logic": "node --experimental-strip-types --test \"tests/*.node.mjs\""
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.2.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@react-three/fiber": "8.18.0",
+    "@react-three/rapier": "1.5.0",
+    "gsap": "3.13.0",
+    "howler": "2.2.4",
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.170.0",
+    "zustand": "5.0.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.0",
+    "@types/howler": "^2.2.12",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "0.170.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "5.8.3",
+    "vite": "^6.4.0"
+  }
+}

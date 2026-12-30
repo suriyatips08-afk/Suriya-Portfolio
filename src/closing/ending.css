@@ -1,0 +1,69 @@
+.inside-links,
+.end-note,
+.end-note > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.end-note {
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  padding: 16px 0 32px;
+}
+.end-note strong {
+  font: 700 1.4rem var(--display);
+  letter-spacing: -0.042em;
+}
+.end-note > div:first-child span:last-child {
+  color: var(--mute);
+}
+.return-pixel {
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+}
+.name-block {
+  position: relative;
+}
+.restore {
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  z-index: 4;
+  overflow: hidden;
+}
+.shard-bed {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+}
+.shard-bed canvas {
+  position: absolute;
+  max-width: none;
+  backface-visibility: visible;
+}
+.restore button {
+  position: absolute;
+  bottom: 24px;
+  right: var(--gutter);
+}
+html:has(.restore) {
+  overflow: hidden;
+}
+@media (max-width: 720px) {
+  .end-note {
+    padding: 16px 0 24px;
+  }
+  .end-note .pill {
+    padding: 10px 14px;
+  }
+  .end-note > div {
+    gap: 8px;
+  }
+  .end-note > div:first-child span:last-child {
+    font-size: 1rem;
+    width: 100%;
+    margin-left: 24px;
+  }
+}

@@ -1,0 +1,136 @@
+.studio {
+  background: #0c121a;
+}
+.studio:before {
+  height: clamp(115px, 22%, 190px);
+  background: linear-gradient(#050911da, transparent);
+}
+.studio:after {
+  height: clamp(175px, 32%, 312px);
+  background: linear-gradient(0deg, #020509f5 8%, #02070bcb 50%, transparent);
+}
+.studio .dive-head {
+  top: clamp(16px, 3.8vh, 40px);
+}
+.studio .dive-head h1 {
+  font-size: clamp(1.45rem, 2.6vw, 2.8rem);
+}
+.studio .dive-track .current {
+  color: var(--foam);
+}
+.studio .dive-track i {
+  background: var(--foam);
+}
+.studio .dive-track {
+  width: min(88vw, 495px);
+}
+.studio .dive-drive.cut {
+  background: var(--foam);
+  border-color: var(--foam);
+}
+.studio .dive-actions button {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.studio .dive-actions .adjust {
+  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+}
+.studio canvas {
+  cursor: grab;
+}
+.studio canvas:active {
+  cursor: grabbing;
+}
+.studio-2:before {
+  background: linear-gradient(#0b0907fa, #0d090674 51%, transparent);
+}
+.studio-3:before {
+  background: linear-gradient(#080808, transparent);
+}
+.studio-5:after {
+  background: linear-gradient(0deg, #050807, #050807b8 55%, transparent);
+}
+@media (max-width: 720px) {
+  .studio .dive-head {
+    top: 16px;
+  }
+  .studio .dive-head h1 {
+    max-width: 17ch;
+    font-size: clamp(1.09rem, 4.8vw, 1.52rem);
+  }
+  .studio .dive-head .dive-label {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    display: block;
+    line-height: 1.35;
+  }
+  .studio .dive-actions {
+    gap: 6px;
+  }
+  .studio .dive-actions button {
+    padding: 9px 12px;
+  }
+  .studio .dive-track {
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+  .studio .dive-readout h2 {
+    font-size: 1.28rem;
+  }
+  .studio .dive-hud {
+    gap: 12px;
+  }
+}
+@media (max-height: 535px) {
+  .studio .dive-head {
+    top: 10px;
+    inset-inline: 16px;
+  }
+  .studio .dive-head h1 {
+    max-width: none;
+    font-size: 1.15rem;
+  }
+  .studio .dive-head .dive-label,
+  .studio .dive-track {
+    display: none;
+  }
+  .studio .dive-hud {
+    gap: 6px;
+    bottom: 8px;
+  }
+  .studio .dive-readout h2 {
+    font-size: 1.125rem;
+  }
+  .studio:after {
+    height: 112px;
+  }
+  .studio:before {
+    height: 88px;
+  }
+}
+@media (max-width: 355px) {
+  .studio .dive-actions button:not(.adjust) {
+    padding-inline: 8px;
+  }
+  .studio .dive-head {
+    gap: 5px;
+    inset-inline: 9px;
+  }
+}
+@media (max-width: 390px) {
+  .studio .dive-actions {
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .studio .dive-actions button {
+    padding-inline: 10px;
+  }
+  .studio .dive-actions .adjust {
+    min-width: 44px;
+    width: 44px;
+  }
+}

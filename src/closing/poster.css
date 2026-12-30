@@ -1,0 +1,42 @@
+dialog.print-room {
+  width: min(94vw, 660px);
+  background: #e7e7e2;
+  max-height: 96svh;
+  color: var(--ink);
+  border: none;
+}
+.print-room > div {
+  padding: clamp(16px, 2.5vw, 32px);
+}
+.print-head,
+.print-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.print-head h2 {
+  font-size: clamp(2rem, 3vw, 3.2rem);
+}
+.print-head span {
+  color: var(--accent);
+}
+.print-room canvas {
+  display: block;
+  width: min(100%, 49svh);
+  height: auto;
+  margin: 20px auto;
+  box-shadow: 0 14px 30px -12px #1818126e;
+  background: var(--paper);
+}
+.print-foot p {
+  line-height: 1.45;
+}
+@media (max-width: 410px) {
+  .print-foot {
+    flex-wrap: wrap;
+  }
+  .print-foot .pill {
+    padding: 10px 12px;
+  }
+}
