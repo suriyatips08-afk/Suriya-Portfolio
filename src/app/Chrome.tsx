@@ -1,8 +1,9 @@
+import { bonus } from '../worlds/brandRoutes'
 import { chapters } from '../closing/routes'
 import { useLayoutEffect, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Command, Download, FileText, Search, X } from 'lucide-react'
 import { profile } from '../content/profile'
-import { caseLink, projects } from '../content/projects'
+import { caseLink, portfolio as projects } from '../content/projects'
 import { useUI } from './store'
 import { canEnter } from '../story/opening'
 import { worlds } from '../worlds/progress'
@@ -193,6 +194,9 @@ function Commands() {
     })
   if (can3d && flat)
     options.push({ title: 'Play in 3D', kind: 'Play', href: '#void', detail: 'The Void' })
+  options.push({ title: 'Brand worlds', href: '#brands', kind: 'Play', detail: 'Packaging' })
+  for (const w of bonus)
+    options.push({ title: w.p.title, href: w.url, kind: 'Play', detail: w.name })
   for (const w of worlds) {
     const href = flat ? w.arcade : w.route
     if (location.hash !== href)

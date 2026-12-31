@@ -61,12 +61,13 @@ test('project artwork, screen groups and film strips use real local WebP assets'
     write: false,
     define: { 'import.meta.env.BASE_URL': '"/"' },
   })
-  const { projects, table, dive, caseLink } = await import(
+  const { projects, portfolio, table, dive, caseLink } = await import(
     'data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64')
   )
   const detail = readFileSync('src/studies/Studies.tsx', 'utf8')
   assert.equal(new Set(projects.map(caseLink)).size, 6)
-  for (const project of projects) {
+  assert.equal(new Set(portfolio.map(caseLink)).size, 9)
+  for (const project of portfolio) {
     assert.ok(detail.includes(project.slug), project.slug)
     assert.equal(caseLink(project), '#work/' + project.slug)
     if (project.film?.url.startsWith('/'))
@@ -79,7 +80,7 @@ test('project artwork, screen groups and film strips use real local WebP assets'
   for (const frames of [dive, table]) {
     assert.ok(frames.every((frame, i) => !i || frame.time > frames[i - 1].time))
   }
-  const frames = projects.flatMap((p) => [p.cover, ...(p.gallery || [])]).concat(dive, table)
+  const frames = portfolio.flatMap((p) => [p.cover, ...(p.gallery || [])]).concat(dive, table)
   for (const { src, alt } of frames) {
     assert.ok(alt)
     assert.ok(files.includes(src.slice('/assets/media/'.length)), src)

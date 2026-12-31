@@ -1916,3 +1916,22 @@ summary:focus-visible {
     flex-wrap: wrap;
   }
 }
+
+.work .filters {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+@media (min-width: 761px) {
+  .grid .feature-brand {
+    grid-column: 1/-1;
+  }
+  .grid .feature-brand .cover {
+    aspect-ratio: 2.15;
+  }
+}
+@media (max-width: 460px) {
+  .work .filters {
+    column-gap: 12px;
+    justify-content: space-between;
+  }
+}

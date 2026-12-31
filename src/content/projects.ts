@@ -1,5 +1,5 @@
 import { asset, media } from './profile'
-export const filters = ['All', 'UI/UX', 'Game design', 'Motion'] as const
+export const filters = ['All', 'UI/UX', 'Branding', 'Game design', 'Motion'] as const
 type Category = Exclude<(typeof filters)[number], 'All'>
 export type Frame = { src: string; alt: string }
 export interface Project {
@@ -214,3 +214,87 @@ export const projects: Project[] = [
   },
 ]
 export const caseLink = (p: Project) => '#work/' + p.slug
+
+// The six playable projects keep their stable indices and saved fragment IDs.
+export const brands: Project[] = [
+  {
+    slug: 'rooh-afza',
+    title: 'Rooh Afza',
+    category: 'Branding',
+    type: 'Identity & packaging',
+    year: '',
+    role: 'Suriya N & Niranjan K',
+    tools: ['Rose mark', 'trilingual wordmark', 'bottle label'],
+    cover: frame(
+      'brand-rose',
+      'Rooh Afza in a clear glass bottle beside roses and a glass of pink sharbat',
+    ),
+    summary:
+      'A familiar bottle has to work across three scripts. We built the identity around a single rose and gave the syrup itself a place in the colour palette.',
+    problem:
+      'Rooh Afza turns up in summer drinks, at Iftar and in falooda. Our research across India, Pakistan and Bangladesh raised a question. What would people recognise first if the lettering changed?',
+    process:
+      'The rose stays in the same position above the name on a narrow bottle. On a wide surface it moves to the left, giving the English, Urdu and Hindi lettering room to sit together.',
+    gallery: [
+      frame('brand-word', 'Horizontal rose mark with the name in English, Urdu and Hindi'),
+      frame('brand-gold', 'Gold lettering and a white rose against deep red'),
+      frame('brand-stack', 'Stacked rose and three scripts on cream'),
+    ],
+  },
+  {
+    slug: 'cleanie',
+    title: 'Cleanie',
+    category: 'Branding',
+    type: 'Product & packaging',
+    year: '',
+    role: 'Spray bottle design',
+    tools: ['Form studies', 'visual identity', 'label design'],
+    cover: frame(
+      'brand-spray',
+      'Clear Cleanie spray bottle with a curved teal and white front label',
+    ),
+    summary:
+      'A refillable cleaner spends most of its time in two places, on a shelf and in a hand. The bottle needs a steady base and a neck that leaves room for a grip.',
+    problem:
+      'A broad bottle gives the label space, but a hand has to reach around the neck to operate the trigger. The first sketches separate the silhouette into a generous base and a narrower grip.',
+    process:
+      'One profile curves in sharply under the trigger to support the thumb. The other stretches the grip vertically and brings the bottle closer to a straight line. The two studies compare where the fingers would sit relative to the lever.',
+    gallery: [
+      frame('brand-sketch', 'Pencil studies of trigger angles and curved spray bottle bodies'),
+      frame('brand-sketch2', 'Alternative bottle silhouettes with tapered necks and wide bases'),
+      frame('brand-grip', 'First concept with a deeply curved thumb rest'),
+      frame('brand-slim', 'Second concept with an elongated grip'),
+      frame('brand-back', 'Back of the bottle showing the separate directions and caution panel'),
+    ],
+  },
+  {
+    slug: 'nykaa-juniors',
+    title: 'Nykaa Juniors',
+    category: 'Branding',
+    type: 'Packaging design',
+    year: '',
+    role: 'Mango shampoo',
+    tools: ['Illustration', 'typography', 'front and back labels'],
+    cover: frame(
+      'brand-mango',
+      'Nykaa Juniors mango shampoo bottle in a beam of light on a golden background',
+    ),
+    summary:
+      'A child can pick out the mango before reading a word. A parent can turn the bottle over to find the ingredients and directions. The two sides of this shampoo pack speak to different readers.',
+    problem:
+      'The adult Nykaa identity still needs to be recognisable on a children’s range. A small black oval holds the parent brand above the colourful Juniors lettering, leaving the centre for the fruit.',
+    process:
+      'Small mangoes repeat around the edge. The white panel interrupts the pattern so the larger fruit and the words Mango Shampoo have a clear outline. On the reverse, the illustration shrinks to a single mango above the text.',
+    gallery: [
+      frame(
+        'brand-front',
+        'Front label with multicoloured Juniors lettering and a large mango illustration',
+      ),
+      frame(
+        'brand-panels',
+        'Flat artwork showing the illustrated front beside the back label and barcode',
+      ),
+    ],
+  },
+]
+export const portfolio = [...projects.slice(0, 2), ...brands, ...projects.slice(2)]

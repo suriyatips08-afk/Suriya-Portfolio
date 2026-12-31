@@ -1111,3 +1111,75 @@
     row-gap: 0;
   }
 }
+
+.proofs.rose-marks button {
+  background: #faf2df;
+  padding: 8%;
+  aspect-ratio: 2.3;
+}
+.proofs.rose-marks figure:last-child button {
+  background: #a40921;
+}
+.proofs.rose-pack,
+.proofs.mango-panels {
+  grid-template-columns: 1fr 2fr;
+}
+.proofs.rose-pack button,
+.proofs.mango-panels button,
+.proofs.brand-pair button {
+  aspect-ratio: auto;
+  height: clamp(250px, 33vw, 590px);
+  background: #faf2df;
+}
+.proofs.brand-pair button,
+.proofs.rose-pack figure:last-child button {
+  background: #e9e7e1;
+}
+.proofs.brand-pair img,
+.proofs.rose-pack figure:last-child img {
+  object-fit: cover;
+}
+.proofs.mango-panels button {
+  background: #ffebc6;
+  padding: 24px;
+}
+.proofs.mango-pack {
+  grid-template-columns: 1fr;
+}
+.proofs.mango-pack img {
+  object-fit: cover;
+}
+.mango-palette {
+  display: flex;
+  gap: 8px;
+}
+.mango-palette div {
+  flex: 1;
+  font-size: clamp(0.68rem, 1.2vw, 1rem);
+}
+.mango-palette span {
+  display: block;
+  height: clamp(80px, 12vw, 192px);
+  margin-bottom: 12px;
+  border: 1px solid #0001;
+  border-radius: 6px;
+}
+@media (max-width: 700px) {
+  .proofs.rose-pack,
+  .proofs.mango-panels,
+  .proofs.rose-marks,
+  .proofs.brand-pair {
+    grid-template-columns: 1fr;
+  }
+  .proofs.mango-panels button {
+    height: 360px;
+    padding: 12px;
+  }
+  .proofs.brand-pair button {
+    height: auto;
+    aspect-ratio: 1.6;
+  }
+  .proofs.mango-pack button {
+    aspect-ratio: 4/3;
+  }
+}

@@ -181,7 +181,7 @@ export default function Arcade() {
               <i key={w.index} className={awards.some((a) => a.slug === w.p.slug) ? 'won' : ''} />
             ))}
           </span>
-          {awards.length}/6 fragments
+          <a href="#brands">Brand worlds ↗</a> {awards.length}/6 fragments
         </div>
         <a href="#top">
           Portfolio <FastForward size={17} />

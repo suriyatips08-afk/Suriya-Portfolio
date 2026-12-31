@@ -1,3 +1,4 @@
+import { Rose, Cleanie, Juniors } from './Branding'
 import { useState } from 'react'
 import { Part, Reader, Notes, Gallery, Film } from './Elements'
 import { table, dive } from './footage'
@@ -605,6 +606,9 @@ function Requiem({ p }: { p: Project }) {
   )
 }
 export const studies: Record<string, React.ComponentType<{ p: Project }>> = {
+  'rooh-afza': Rose,
+  cleanie: Cleanie,
+  'nykaa-juniors': Juniors,
   'paypal-redesign': PayPal,
   zenon: Zenon,
   'sanamahis-blade': Blade,

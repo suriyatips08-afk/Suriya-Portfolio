@@ -1,0 +1,318 @@
+.brand-room {
+  padding-block: 32px 80px;
+}
+.brand-room h1,
+.bench h1 {
+  font: 750 clamp(40px, 6vw, 96px)/1 var(--display);
+  letter-spacing: -0.055em;
+}
+.brand-room h1 {
+  margin-block: 40px 16px;
+}
+.brand-room h1 span {
+  color: var(--accent);
+}
+.brand-doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.brand-doors a {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+.brand-doors img {
+  width: 100%;
+  aspect-ratio: 1.22;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+.brand-doors h2 {
+  font: 700 clamp(24px, 2.4vw, 48px)/1.1 var(--display);
+  letter-spacing: -0.04em;
+  margin-top: 8px;
+}
+.brand-doors a:hover h2 {
+  text-decoration: underline;
+}
+.bench {
+  --bg: #610925;
+  --glow: #b01a32;
+  --fg: #fff4da;
+  min-height: calc(100svh - var(--nav));
+  padding-bottom: 16px;
+  color: var(--fg);
+  background:
+    radial-gradient(ellipse at 50% 47%, var(--glow), transparent 70%),
+    radial-gradient(#ffffff21 1px, transparent 1px) center/24px 24px,
+    var(--bg);
+}
+.bench-cleanie {
+  --bg: #d9ebe8;
+  --glow: #fafaf7;
+  --fg: #103835;
+}
+.bench-nykaa-juniors {
+  --bg: #f6ab20;
+  --glow: #ffde8b;
+  --fg: #25211c;
+}
+.bench nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid currentColor;
+  min-height: 56px;
+}
+.bench nav a,
+.bench-reset {
+  padding-block: 12px;
+  min-height: 44px;
+  font-weight: 550;
+}
+.bench a:hover,
+.bench-reset:hover {
+  text-decoration: underline;
+}
+.bench-stage {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: clamp(16px, 3vh, 48px) 16px 0;
+}
+.bench-stage .mono,
+.bench-stage small {
+  color: inherit;
+  font: 500 14px/1.4 var(--mono);
+}
+.bench h1 {
+  font-size: clamp(36px, 5vw, 76px);
+}
+.bench-stage > p {
+  max-width: 52ch;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.bench-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.bench-tools button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border-radius: 40px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 600;
+  min-height: 46px;
+  padding: 10px 16px;
+}
+.bench-tools button:disabled {
+  opacity: 0.7;
+}
+.bench :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--paper);
+}
+.rose-wheel {
+  overflow: hidden;
+  pointer-events: none;
+  width: clamp(200px, min(36vh, 67vw), 410px);
+  aspect-ratio: 1;
+  position: relative;
+  background: #f9eacf;
+  border-radius: 50%;
+  margin: 14px;
+  box-shadow:
+    0 0 0 4px #83202c,
+    0 0 0 5px #eac26c,
+    0 14px 32px #31051666;
+}
+.rose-wheel div {
+  position: absolute;
+  inset: 0;
+  background: center/96% auto no-repeat;
+  transition: transform var(--ui);
+}
+.rose-wheel div:first-child {
+  mask: radial-gradient(circle, transparent 49%, black 49.5%);
+}
+.rose-wheel div:nth-child(2) {
+  mask: radial-gradient(circle, transparent 26%, black 26.5% 48.5%, transparent 49%);
+}
+.rose-wheel div:last-child {
+  mask: radial-gradient(circle, black 25.5%, transparent 26%);
+}
+.beam-room {
+  width: min(680px, 74vw);
+  position: relative;
+  height: clamp(214px, 36vh, 390px);
+  margin-bottom: 44px;
+}
+.beam-room:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 18px);
+  border-bottom: 38px solid var(--fg);
+  border-inline: 18px solid transparent;
+}
+.beam {
+  position: absolute;
+  bottom: 36px;
+  height: 9px;
+  border-radius: 10px;
+  background: var(--fg);
+  width: 100%;
+  transition: transform 0.45s cubic-bezier(0.2, 1.52, 0.4, 1);
+}
+.load,
+.beam b {
+  position: absolute;
+  bottom: 100%;
+  transform: translateX(-50%);
+}
+.load {
+  height: clamp(130px, 22vh, 232px);
+  aspect-ratio: 0.4;
+  transition: left var(--ui);
+  overflow: hidden;
+  border-radius: 36% 20% 18% 24%;
+}
+.load img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  clip-path: polygon(
+    13% 2%,
+    85% 2%,
+    87% 20%,
+    65% 22%,
+    64% 32%,
+    98% 54%,
+    85% 96%,
+    14% 96%,
+    0 54%,
+    40% 28%,
+    40% 21%,
+    12% 21%
+  );
+}
+.load span {
+  position: absolute;
+  inset: auto 0 0;
+  background: #00af992e;
+  border-top: 2px solid teal;
+}
+.beam b {
+  bottom: auto;
+  top: 100%;
+  background: #116960;
+  color: white;
+  width: 40px;
+  padding: 8px 0;
+  border-radius: 6px;
+}
+.bench-tools input {
+  width: min(48vw, 310px);
+  height: 44px;
+  accent-color: #12665d;
+}
+.fruit-layout {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 5vw, 88px);
+  margin-block: 8px;
+}
+.strips {
+  height: clamp(258px, 44vh, 480px);
+  aspect-ratio: 290/626;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  box-shadow: 0 10px 28px #70260233;
+}
+.strips button {
+  background-size: 100% 600%;
+  position: relative;
+  box-shadow: inset 0 -1px #63310055;
+  transition: transform var(--ui);
+}
+.strips button[aria-pressed='true'] {
+  transform: translateX(10px);
+  outline: 3px solid;
+  z-index: 1;
+}
+.strips span {
+  position: absolute;
+  right: 104%;
+  top: 30%;
+  font: 600 14px var(--mono);
+}
+.fruit-layout ol {
+  padding: 0;
+  list-style-position: inside;
+  text-align: left;
+  line-height: 2;
+  font-weight: 550;
+}
+.fruit-layout li {
+  min-width: 128px;
+}
+.matched {
+  color: #084936;
+}
+.brand-win {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  padding: 32px;
+}
+.brand-win img {
+  width: min(240px, 48vw);
+}
+.brand-win h2 {
+  font: 700 clamp(32px, 4vw, 64px)/1 var(--display);
+}
+.brand-win a.pill {
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .brand-doors {
+    grid-template-columns: 1fr;
+  }
+  .brand-doors img {
+    aspect-ratio: 1.9;
+  }
+  .bench-tools button {
+    padding: 8px 11px;
+    font-size: 15px;
+  }
+  .bench-tools input {
+    width: 75vw;
+  }
+  .strips {
+    height: clamp(252px, min(42vh, 76vw), 352px);
+  }
+  .bench-tools svg {
+    display: none;
+  }
+  .fruit-layout {
+    gap: 18px;
+    padding-left: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bench * {
+    transition: none !important;
+  }
+}

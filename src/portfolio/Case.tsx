@@ -1,6 +1,7 @@
+import { bonus, stamp } from '../worlds/brandRoutes'
 import { useEffect, useRef, useState } from 'react'
 import { Check, Copy, FileText, Link as Chain, Play } from 'lucide-react'
-import { caseLink, projects, type Project } from '../content/projects'
+import { caseLink, portfolio, projects, type Project } from '../content/projects'
 import { media } from '../content/profile'
 import { visit } from '../app/visits'
 import { worlds, water, useProgress, upcoming, gameLink } from '../worlds/progress'
@@ -139,10 +140,12 @@ export default function Case({
   const awards = useProgress((state) => state.awards)
   const award = awards.find((a) => a.slug === p.slug)
   const world = worlds[projects.indexOf(p)]
-  const onward = upcoming(p, awards)
+  const onward = world && upcoming(p, awards)
   const flat = !!fromArcade || !canEnter()
   const article = useRef<HTMLElement>(null)
-  const next = projects[(projects.indexOf(p) + 1) % projects.length]
+  const sequence = fromVoid && world ? projects : portfolio
+  const next = sequence[(sequence.indexOf(p) + 1) % sequence.length]
+  const brand = bonus.find((w) => w.p === p)
   const Content = studies[p.slug]
   const returnToHub = fromVoid
   const back = returnToHub ? (flat ? '#arcade' : '#void') : '#work'
@@ -164,6 +167,15 @@ export default function Case({
         <a href={back}>{title}</a>
         <Share />
       </div>
+      {brand && stamp(p) && (
+        <div className="fragment-line" style={{ '--gem': 'var(--accent)' } as React.CSSProperties}>
+          <div role="status">
+            <i aria-hidden="true" />
+            {brand.fragment} · {stamp(p) === 'won' ? 'Completed' : 'Skipped'}
+          </div>
+          <a href="#brands">All brand worlds ↗</a>
+        </div>
+      )}
       {award && (
         <div className="fragment-line" style={{ '--gem': world.color } as React.CSSProperties}>
           <div role="status">
@@ -187,7 +199,7 @@ export default function Case({
         <header className="study-lead">
           <div className="lead-text">
             <p className="mono">
-              {p.type} <span>/</span> {p.year}
+              {p.type} <span>/</span> {p.year || 'Concept'}
             </p>
             <h1>
               {p.title}
@@ -196,11 +208,11 @@ export default function Case({
             <p className="standfirst">{p.summary}</p>
             <dl>
               <div>
-                <dt>My role</dt>
+                <dt>{brand ? (p.slug === 'rooh-afza' ? 'Team' : 'Product') : 'My role'}</dt>
                 <dd>{p.role}</dd>
               </div>
               <div>
-                <dt>Tools</dt>
+                <dt>{brand ? 'Scope' : 'Tools'}</dt>
                 <dd>{p.tools.join(', ')}</dd>
               </div>
             </dl>
@@ -228,15 +240,23 @@ export default function Case({
                       : 'Watch film'}
                 </button>
               )}
-              <a className="pill" href={gameLink(world, flat)}>
-                {p === water
-                  ? award
-                    ? 'Replay dive'
-                    : 'Play the reef'
-                  : award
-                    ? 'Replay world'
-                    : 'Play world'}
-              </a>
+              {world ? (
+                <a className="pill" href={gameLink(world, flat)}>
+                  {p === water
+                    ? award
+                      ? 'Replay dive'
+                      : 'Play the reef'
+                    : award
+                      ? 'Replay world'
+                      : 'Play world'}
+                </a>
+              ) : (
+                brand && (
+                  <a className="pill dark" href={brand.url}>
+                    Play {brand.name}
+                  </a>
+                )
+              )}
               {p.resource && (
                 <a
                   href={p.resource.href}

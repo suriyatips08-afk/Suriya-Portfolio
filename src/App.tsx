@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react
 import { lazy, Suspense } from 'react'
 import { closing, posterRoute } from './closing/routes'
 import { Encore } from './closing/Encore'
+import { brandWorld } from './worlds/brandRoutes'
+const BrandGames = lazy(() => import('./worlds/BrandGames'))
 const Arcade = lazy(() => import('./void/Arcade'))
 const Inside = lazy(() => import('./closing/Inside'))
 const Boss = lazy(() => import('./closing/Boss'))
@@ -13,7 +15,7 @@ import { About } from './portfolio/About'
 import { Contact } from './portfolio/Contact'
 import Case from './portfolio/Case'
 import { profile } from './content/profile'
-import { projects, caseLink } from './content/projects'
+import { portfolio as projects, caseLink } from './content/projects'
 import { useUI, useSoundstage } from './app/store'
 import './style.css'
 import Trap from './story/Trap'
@@ -61,7 +63,9 @@ export default function App() {
   const end = closing(hash)
   const arcade = hash === '#arcade'
   const flat = arcade || hash.startsWith('#arcade/')
-  const story = end || !!diving || arcade
+  const extra = brandWorld(hash)
+  const studio = !!extra || hash === '#brands'
+  const story = end || !!diving || arcade || studio
   const [intro, open] = useState(requested)
   useSoundstage(intro ? '#intro' : hash)
   const [hub, play] = useState(() => isHub(hash))
@@ -110,6 +114,8 @@ export default function App() {
         !go &&
         !nextHub &&
         !isWorld(next) &&
+        !brandWorld(next) &&
+        next !== '#brands' &&
         next !== '#arcade' &&
         !closing(next) &&
         !projects.some((p) => caseLink(p) === next)
@@ -137,15 +143,17 @@ export default function App() {
     }
   }, [intro, hub, story, inStory, flat, diving])
   useLayoutEffect(() => {
-    document.title = end
-      ? (hash === '#boss' ? 'The Generic Template' : 'Inside my head') + ' — ' + profile.name
-      : diving
-        ? diving.p.title + ' · ' + diving.game + ' — ' + profile.name
-        : hub || arcade
-          ? 'The Void — ' + profile.name
-          : project
-            ? project.title + ' — ' + profile.name
-            : profile.name + ' — ' + profile.role
+    document.title = studio
+      ? (extra?.name ?? 'Brand worlds') + ' — ' + profile.name
+      : end
+        ? (hash === '#boss' ? 'The Generic Template' : 'Inside my head') + ' — ' + profile.name
+        : diving
+          ? diving.p.title + ' · ' + diving.game + ' — ' + profile.name
+          : hub || arcade
+            ? 'The Void — ' + profile.name
+            : project
+              ? project.title + ' — ' + profile.name
+              : profile.name + ' — ' + profile.role
     const page = document.getElementById('main')
     if (page) page.inert = intro || hub || story
     if (intro || hub || story) {
@@ -198,6 +206,17 @@ export default function App() {
       {hash === posterRoute && (
         <Suspense fallback={null}>
           <Poster back={posterBack.current} />
+        </Suspense>
+      )}
+      {studio && (
+        <Suspense
+          fallback={
+            <main className="wrap" role="status">
+              Opening brand worlds…
+            </main>
+          }
+        >
+          <BrandGames key={hash} world={extra} />
         </Suspense>
       )}
       {arcade && (

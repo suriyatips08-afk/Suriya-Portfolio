@@ -339,6 +339,7 @@ export default function Void({
               <a className="pill dark" href="#inside">
                 Inside my head <ArrowUpRight size={18} />
               </a>
+              <a className="pill" href="#brands">3 brand worlds <ArrowUpRight size={18} /></a>
               <div className="portal-options">
                 {projects.map((p, i) => (
                   <button key={p.slug} disabled={!ready} onClick={() => choose(i)}>

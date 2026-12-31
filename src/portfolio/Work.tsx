@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { LayoutGrid, List } from 'lucide-react'
-import { caseLink, filters, projects, type Project } from '../content/projects'
+import { caseLink, filters, portfolio as projects, type Project } from '../content/projects'
 import { media } from '../content/profile'
 
 function Cover({ p, index }: { p: Project; index: boolean }) {
@@ -51,14 +51,14 @@ export function Work() {
             href={caseLink(p)}
             id={'tile-' + p.slug}
             key={p.slug}
-            className="tile"
+            className={p.slug === 'rooh-afza' && category === 'All' ? 'tile feature-brand' : 'tile'}
             aria-label={'Open ' + p.title + ' case study'}
           >
             <Cover p={p} index={index} />
             <div className="caption">
               <h3>{p.title}</h3>
               <p>{p.type}</p>
-              <span className="mono">{p.year}</span>
+              <span className="mono">{p.year || 'Concept'}</span>
             </div>
           </a>
         ))}

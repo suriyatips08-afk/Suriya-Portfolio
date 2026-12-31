@@ -1,6 +1,6 @@
 # Suriya Nateshkhanna — The Portfolio That Broke
 
-This project includes the game and the six case studies. The site uses Vite, React 18, TypeScript, Three.js and Rapier. The 2D version uses Canvas and the same game rules.
+This project includes nine playable worlds and nine case studies. The site uses Vite, React 18, TypeScript, Three.js and Rapier. The 2D version uses Canvas and the same game rules.
 
 ## Quick start
 
@@ -27,6 +27,8 @@ To preview the production build after installing dependencies, run `npm run buil
 ## Desktop and mobile
 
 Choose **Play game** on the home page or in **Menu**. Use `#play` to start directly, even after a previous visit. The game opens in 3D when WebGL 2 and motion are available. When 3D cannot start, it switches to the 2D game. Use `#arcade` to open 2D directly. You can click or tap any cover. On desktop, move Fuzz with WASD or the arrows, jump with Space, press E to enter a project and R to return to the centre. A highlighted button shows which project E will open.
+
+The three optional branding games are available from **Brand worlds** in the portal menu and 2D hub, or directly at `#brands`. Rotate the rose rings, balance a spray bottle and swap label strips with touch, mouse or keyboard. Their fragments are stored separately from the six story fragments.
 
 Both modes share the six worlds, assisted play, second takes, fragments and finale. The 2D game uses the original artwork and the same interaction rules. For a direct 2D world, use `#arcade/zenon` or substitute any project slug from the table below. Progress stays in the current tab when browser storage is disabled.
 
