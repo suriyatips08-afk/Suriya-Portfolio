@@ -21,9 +21,8 @@ export default function Arcade() {
       ball = player.current!
     const entries = Array.from(field.querySelectorAll<HTMLAnchorElement>('.arc-gate'))
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    const homeX = () =>
-      getComputedStyle(field).gridTemplateColumns.split(' ').length === 3 ? 0.318 : 0.5
-    let x = homeX(),
+    let homeX = 0.5,
+      x = homeX,
       y = 0.5,
       vx = 0,
       vy = 0,
@@ -76,6 +75,10 @@ export default function Arcade() {
           ry: r.height / (2 * height),
         }
       })
+      // Keep a resting Fuzz between the first two columns across rotations.
+      const middle = (points[0].x + points[1].x) / 2
+      if (x === homeX && y === 0.5) x = middle
+      homeX = middle
       position()
     }
     function stop() {
@@ -126,7 +129,7 @@ export default function Arcade() {
       }
       if (e.code === 'KeyR') {
         stop()
-        x = homeX()
+        x = homeX
         y = 0.5
         position()
         return

@@ -122,7 +122,11 @@ body:has(.arcade) .menu {
 }
 .arc-name {
   position: absolute;
-  font: 800 min(15vw, 21vh, 210px) / 0.8 var(--display);
+  left: 68.333%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  writing-mode: vertical-rl;
+  font: 800 min(6.4vw, 10vh, 84px) / 0.9 var(--display);
   letter-spacing: -0.072em;
   color: #f7f7f4;
   z-index: -1;
@@ -299,8 +303,9 @@ body:has(.arcade) .menu {
     width: 17vw;
   }
   .arc-name {
-    writing-mode: vertical-rl;
-    font-size: 12vw;
+    left: 50%;
+    top: 23%;
+    font-size: min(10vw, 48px);
     letter-spacing: -0.05em;
   }
   .arc-orbits i {
@@ -375,7 +380,7 @@ body:has(.arcade) .menu {
     font-size: 25px;
   }
   .arc-name {
-    font-size: 58px;
+    font-size: min(6vw, 52px);
   }
   .arc-gate {
     width: 100%;
