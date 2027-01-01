@@ -5,7 +5,9 @@ import type { Pilot } from './motion'
 
 // All scenery uses the same local coordinates as the card. A single moving mesh
 // per island keeps the cost independent of the number of details in the model.
-export const pigments = [0x18abfa, 0x68ec62, 0xffaf49, 0xe1e2ea, 0x4fe6e7, 0xffc967]
+export const pigments = [
+  0x18abfa, 0x68ec62, 0xffaf49, 0xe1e2ea, 0x4fe6e7, 0xffc967, 0xf95377, 0x37d7bd, 0xff9e22,
+]
 const ink = 0x111426,
   chalk = 0xfffbea,
   gold = 0xffb32c
@@ -226,6 +228,52 @@ export function miniature(id: number, scenery: Batch, axis: Batch) {
       o.position.x = 0.24 * Math.sin(t * 1.5)
       o.position.y = place.y + 0.092 * Math.sin(t * 2.14)
       o.rotation.y = 0.22 * Math.sin(t * 4.2)
+    }
+  } else if (id === 6) {
+    for (let i = 0; i < 8; i++) {
+      const a = (i * tau) / 8
+      const petal = new T.SphereGeometry(1, 12, 8).scale(0.21, 0.39, 0.1).rotateZ(a)
+      axis.add(petal, i % 2 ? pigment : 0xbe163e, -0.43 * Math.sin(a), 0.43 * Math.cos(a), 0)
+    }
+    wheel(axis, 0.27, 0.23, gold, 0, 0, 0)
+    wheel(axis, 0.17, 0.25, ink, 0, 0, 0)
+    place.set(0, 2.58, -0.25)
+    move = (o, t) => {
+      o.rotation.z = t * 0.37
+    }
+  } else if (id === 7) {
+    scenery.add(new T.ConeGeometry(0.37, 0.56, 4), chalk, 0, 1.98, -0.25)
+    slab(axis, 3, 0.09, 0.44, pigment, 0, 0, 0)
+    wheel(axis, 0.12, 0.5, gold, 0, 0, 0)
+    axis.add(new RoundedBoxGeometry(0.42, 0.78, 0.32, 2, 0.09), chalk, -0.97, 0.43, 0)
+    slab(axis, 0.44, 0.28, 0.34, pigment, -0.97, 0.39, 0)
+    slab(axis, 0.14, 0.19, 0.15, ink, -0.97, 0.9, 0)
+    slab(axis, 0.53, 0.16, 0.2, pigment, -0.85, 1.05, 0)
+    wheel(axis, 0.33, 0.35, ink, 0.97, 0.38, 0)
+    place.set(0, 2.25, -0.25)
+    move = (o, t) => {
+      o.rotation.z = 0.19 * Math.sin(1.75 * t)
+    }
+  } else if (id === 8) {
+    axis.add(
+      new T.SphereGeometry(1, 20, 12).scale(0.54, 0.68, 0.45).rotateZ(-0.47),
+      pigment,
+      0,
+      0,
+      0,
+    )
+    axis.add(
+      new T.SphereGeometry(1, 14, 8).scale(0.42, 0.14, 0.12).rotateZ(0.42),
+      0x60cc60,
+      0.52,
+      0.69,
+      0,
+    )
+    for (let i = 0; i < 3; i++) slab(axis, 0.52, 0.065, 0.04, chalk, 0, (i - 1) * 0.15, 0.45)
+    place.set(0, 2.44, -0.25)
+    move = (o, t) => {
+      o.rotation.z = 0.19 * Math.sin(t * 2)
+      o.position.y = place.y + 0.08 * Math.cos(t * 2)
     }
   } else {
     scenery.box(1.82, 0.86, 0.22, ink, -0.52, 2.1, -0.29)

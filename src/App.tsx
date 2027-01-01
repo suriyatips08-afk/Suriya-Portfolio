@@ -19,7 +19,7 @@ import { portfolio as projects, caseLink } from './content/projects'
 import { useUI, useSoundstage } from './app/store'
 import './style.css'
 import Trap from './story/Trap'
-import { canEnter, requested, remember, motionQuery } from './story/opening'
+import { canEnter, requested, motionQuery } from './story/opening'
 
 import Lab from './portfolio/Lab'
 import Void from './void/Void'
@@ -58,17 +58,17 @@ const current = () => {
 }
 const isHub = (hash: string) => (hash === '#void' || dockIndex(hash) >= 0) && canEnter()
 export default function App() {
-  const [hash, route] = useState(current)
+  const [intro, open] = useState(requested)
+  const [hash, route] = useState(() => (intro ? '#intro' : current()))
   const diving = matchWorld(hash)
   const end = closing(hash)
   const arcade = hash === '#arcade'
   const flat = arcade || hash.startsWith('#arcade/')
-  const extra = brandWorld(hash)
+  const extra = brandWorld(diving)
   const studio = !!extra || hash === '#brands'
   const story = end || !!diving || arcade || studio
-  const [intro, open] = useState(requested)
   useSoundstage(intro ? '#intro' : hash)
-  const [hub, play] = useState(() => isHub(hash))
+  const [hub, play] = useState(() => !intro && isHub(hash))
   const [warm, preload] = useState(false)
   const [inStory, setInStory] = useState<'3d' | '2d' | false>(false)
   const [mounted, mount] = useState(
@@ -76,7 +76,6 @@ export default function App() {
   )
   const prepare = useCallback(() => preload(true), [])
   const arrive = useCallback(() => {
-    remember()
     replaceHash('#void')
     route('#void')
     play(true)
@@ -84,7 +83,6 @@ export default function App() {
     preload(false)
   }, [])
   const finish = useCallback(() => {
-    remember()
     if (!location.hash || location.hash === '#intro' || isHub(location.hash)) replaceHash('#top')
     preload(false)
     play(false)
@@ -106,7 +104,7 @@ export default function App() {
       }
       useUI.getState().setMenu(false)
       const next = current()
-      const go = next === '#intro' && canEnter()
+      const go = (!location.hash || next === '#intro') && canEnter()
       const nextHub = isHub(next)
       preload(false)
       play(nextHub)
@@ -114,14 +112,12 @@ export default function App() {
         !go &&
         !nextHub &&
         !isWorld(next) &&
-        !brandWorld(next) &&
         next !== '#brands' &&
         next !== '#arcade' &&
         !closing(next) &&
         !projects.some((p) => caseLink(p) === next)
       )
         mount(true)
-      if ((intro || hub || story) && !go) remember()
       if (next.startsWith('#work/')) setInStory(flat ? '2d' : hub || diving ? '3d' : inStory)
       else setInStory(false)
       open(go)
@@ -144,7 +140,7 @@ export default function App() {
   }, [intro, hub, story, inStory, flat, diving])
   useLayoutEffect(() => {
     document.title = studio
-      ? (extra?.name ?? 'Brand worlds') + ' — ' + profile.name
+      ? (extra?.game ?? 'Brand worlds') + ' — ' + profile.name
       : end
         ? (hash === '#boss' ? 'The Generic Template' : 'Inside my head') + ' — ' + profile.name
         : diving
@@ -216,7 +212,7 @@ export default function App() {
             </main>
           }
         >
-          <BrandGames key={hash} world={extra} />
+          <BrandGames key={hash} world={extra} flat={flat} second={hash.endsWith('/second-take')} />
         </Suspense>
       )}
       {arcade && (
@@ -230,7 +226,7 @@ export default function App() {
           <Arcade />
         </Suspense>
       )}
-      {diving && (
+      {diving && !extra && (
         <World key={hash} world={diving} flat={flat} second={hash.endsWith('/second-take')} />
       )}
       {(hub || warm) && <Void active={hub} finish={finish} onward={dockIndex(hash)} />}

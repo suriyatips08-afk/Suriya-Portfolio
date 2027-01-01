@@ -69,17 +69,17 @@ export function paintPoster(
   type('SURIYA', 77, 531, 467, 'Bricolage', ink, 'left', 1630)
   fill(103, 579, 1593, 117, accent)
   type(profile.role, 137, 660, 70, 'Bricolage')
-  type('0' + total + ' / 06   FRAGMENTS', 1659, 654, 37, 'JetBrains', ink, 'right')
-  const points = rows.map(({ w }, i) => [720 + w.index * 155, 822 + i * 201])
+  type('0' + total + ' / 09   FRAGMENTS', 1659, 654, 37, 'JetBrains', ink, 'right')
+  const points = rows.map(({ w }, i) => [720 + w.index * 155, 806 + i * 134])
   for (const [i, { w, read, award }] of rows.entries()) {
-    const y = 734 + 201 * i
+    const y = 734 + 134 * i
     line(105, y, 1695, y)
-    type('0' + (i + 1), 110, y + 68, 37)
-    type(w.p.title, 197, y + 71, 55, 'Bricolage', ink, 'left', 596)
+    type('0' + (i + 1), 110, y + 52, 37)
+    type(w.p.title, 197, y + 54, 49, 'Bricolage', ink, 'left', 596)
     type(
       award ? award.fragment.toUpperCase() : read ? 'CASE STUDY' : w.p.type.toUpperCase(),
       198,
-      y + 143,
+      y + 103,
       28,
     )
     const x = points[i][0]
@@ -87,20 +87,21 @@ export function paintPoster(
     c.beginPath()
     c.moveTo(950, y + 16)
     c.lineTo(1695, y + 16)
-    c.lineTo(1695, y + 185)
-    c.lineTo(895, y + 185)
+    c.lineTo(1695, y + 119)
+    c.lineTo(895, y + 119)
     c.closePath()
     c.clip()
-    fill(890, y, 810, 201, ink)
-    imageFit(c, images[w.index], 890, y + 14, 809, 175)
+    fill(890, y, 810, 134, ink)
+    imageFit(c, images[w.index], 890, y + 14, 809, 107)
     if (!award) {
-      fill(890, y, 810, 201, read ? '#10101330' : '#1010139a')
+      fill(890, y, 810, 134, read ? '#10101330' : '#1010139a')
     }
     c.restore()
     const dot = 877 - (x - 720) * 0.07
-    if (i < 5) line(dot, y + 115, 877 - (points[i + 1][0] - 720) * 0.07, y + 316, accent, 6)
+    if (i < rows.length - 1)
+      line(dot, y + 72, 877 - (points[i + 1][0] - 720) * 0.07, y + 206, accent, 6)
     c.save()
-    c.translate(dot, y + 115)
+    c.translate(dot, y + 72)
     c.rotate(Math.PI * (0.14 + w.index * 0.092))
     fill(-20, -20, 40, 40, award ? accent : ink)
     if (!award || award.route === 'skipped') fill(-12, -12, 24, 24, paper)
@@ -108,7 +109,7 @@ export function paintPoster(
   }
   line(105, 1940, 1695, 1940)
   type(profile.name, 102, 2075, 102, 'Bricolage', ink, 'left', 1100)
-  type('PORTFOLIO   /   ' + (total === 6 ? 'RESTORED' : 'SELECTED WORK'), 107, 2156, 36)
+  type('PORTFOLIO   /   ' + (total === rows.length ? 'RESTORED' : 'SELECTED WORK'), 107, 2156, 36)
   type(
     'suriyatips08-afk.github.io/Suriya-Portfolio/',
     107,
@@ -119,6 +120,6 @@ export function paintPoster(
     'left',
     1190,
   )
-  sprite(c, images[6], 1508, 2136, 184)
+  sprite(c, images[images.length - 1], 1508, 2136, 184)
   c.restore()
 }

@@ -8,6 +8,9 @@ const identities = [
   ['Continuity', 'Ink bridge', 'Bend the trail', '#f4f4ee'],
   ['Contrast', 'Reef dive', 'Second take', '#a6eee9'],
   ['Timing', 'Rewind the cut', 'Longer hold', '#f4d37c'],
+  ['Identity', 'Rose window', 'Realign the rose', '#fb7796'],
+  ['Balance', 'Counterweight', 'Shift the load', '#56dfce'],
+  ['Rhythm', 'Mango shuffle', 'Reshuffle', '#ffc330'],
 ]
 export const worlds = projects.map((p, index) => {
   const [fragment, game, alternate, color] = identities[index]
@@ -77,6 +80,27 @@ function restore(): Award[] {
       }
   } catch {
     /* A visitor can play without storage. */
+  }
+  // Import earlier standalone brand results without losing the original visit order.
+  try {
+    const legacy: Award[] = []
+    for (const { p, fragment } of worlds.slice(6)) {
+      const result = localStorage.getItem('suriya:brands:v1:' + p.slug)
+      if (result === 'won' || result === 'seen')
+        legacy.push({ slug: p.slug, fragment, route: result === 'won' ? 'completed' : 'skipped' })
+    }
+    if (legacy.length) {
+      const combined = merge(found, legacy)
+      try {
+        localStorage.setItem(key, JSON.stringify(combined))
+        for (const a of legacy) localStorage.removeItem('suriya:brands:v1:' + a.slug)
+      } catch {
+        /* Keep imported awards in memory if the quota is full. */
+      }
+      return combined
+    }
+  } catch {
+    /* Storage can be read-only. */
   }
   return found
 }

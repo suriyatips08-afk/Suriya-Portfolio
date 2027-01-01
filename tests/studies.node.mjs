@@ -65,7 +65,7 @@ test('project artwork, screen groups and film strips use real local WebP assets'
     'data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64')
   )
   const detail = readFileSync('src/studies/Studies.tsx', 'utf8')
-  assert.equal(new Set(projects.map(caseLink)).size, 6)
+  assert.equal(new Set(projects.map(caseLink)).size, 9)
   assert.equal(new Set(portfolio.map(caseLink)).size, 9)
   for (const project of portfolio) {
     assert.ok(detail.includes(project.slug), project.slug)

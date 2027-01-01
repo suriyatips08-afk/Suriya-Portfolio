@@ -119,7 +119,7 @@ test('a release inside the band makes an earlier cut', () => {
   assert.equal(g.s.locks, 1)
   assert.ok(g.s.marks[0] > 1 && g.s.marks[0] < 2)
 })
-test('the six awards retain order, ignore unknown records and preserve the reef', async () => {
+test('the nine awards retain order, ignore unknown records and preserve the reef', async () => {
   let saved = JSON.stringify([
     { slug: 'life-below-water', fragment: 'Contrast', route: 'completed' },
     null,
@@ -146,8 +146,8 @@ test('the six awards retain order, ignore unknown records and preserve the reef'
       useProgress.getState().award('skipped', w.p)
       if (w.index === 3) assert.equal(upcoming(w.p, read()), worlds[5])
     }
-    assert.equal(read().length, 6)
-    assert.equal(new Set(read().map((x) => x.fragment)).size, 6)
+    assert.equal(read().length, 9)
+    assert.equal(new Set(read().map((x) => x.fragment)).size, 9)
     assert.ok(read().every((a) => a.route === 'completed'))
     assert.equal(upcoming(worlds[5].p, read()), undefined)
     assert.deepEqual((await import(src + '#reloaded')).useProgress.getState().awards, read())
@@ -181,7 +181,7 @@ test('two worlds open at once retain both fragments and never downgrade a comple
   }
 })
 
-test('guided route through six portals and worlds fits the four-minute story budget', async (t) => {
+test('guided route through nine portals and worlds fits the four-minute story budget', async (t) => {
   const { default: R } = await import('@dimforge/rapier3d-compat')
   const { pilot, tick, gates } = await import('../src/void/motion.ts')
   const { createDive, neutral } = await import('../src/worlds/water/dive.ts')
@@ -215,7 +215,11 @@ test('guided route through six portals and worlds fits the four-minute story bud
       } finally {
         world.free()
       }
-      if (gate.id === 4) {
+      if (gate.id >= 6) {
+        // Guide moves for rose turns, the three shelf locks and five label swaps,
+        // including each 1.8 second award transition.
+        total += [13 * 0.6, 7 * 0.42 + 3 * 0.65, 10 * 0.78][gate.id - 6] + 1.8
+      } else if (gate.id === 4) {
         const dive = createDive(false)
         timeUntil(
           () => dive.s.stage === 'finished',
@@ -241,7 +245,7 @@ test('guided route through six portals and worlds fits the four-minute story bud
   }
 })
 
-test('all 24 game URLs round-trip without changing the project or fragment', () => {
+test('all 36 game URLs round-trip without changing the project or fragment', () => {
   const routes = new Set()
   for (const w of lib.worlds) {
     for (const flat of [true, false])
@@ -254,5 +258,40 @@ test('all 24 game URLs round-trip without changing the project or fragment', () 
       }
     assert.equal(lib.matchWorld(w.study), undefined)
   }
-  assert.equal(routes.size, 24)
+  assert.equal(routes.size, 36)
+})
+
+test('standalone brand stamps migrate once alongside the original collection', async () => {
+  const saved = new Map([
+    [
+      'suriya:fragments:v1',
+      JSON.stringify([{ slug: 'zenon', fragment: 'Priority', route: 'completed' }]),
+    ],
+    ['suriya:brands:v1:rooh-afza', 'won'],
+    ['suriya:brands:v1:cleanie', 'seen'],
+  ])
+  Object.defineProperty(globalThis, 'localStorage', {
+    value: {
+      getItem: (k) => saved.get(k),
+      setItem: (k, v) => saved.set(k, v),
+      removeItem: (k) => saved.delete(k),
+    },
+    configurable: true,
+  })
+  try {
+    const { useProgress } = await import(src + '#standalone')
+    const awards = useProgress.getState().awards
+    assert.deepEqual(
+      awards.map((a) => [a.slug, a.route]),
+      [
+        ['zenon', 'completed'],
+        ['rooh-afza', 'completed'],
+        ['cleanie', 'skipped'],
+      ],
+    )
+    assert.equal(saved.size, 1)
+    assert.deepEqual((await import(src + '#migrated')).useProgress.getState().awards, awards)
+  } finally {
+    delete globalThis.localStorage
+  }
 })

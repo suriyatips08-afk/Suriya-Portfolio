@@ -76,7 +76,8 @@ export default function Poster({ back }: { back: string }) {
       />
       <div className="print-foot">
         <p>
-          {awards.length ? awards.length + ' of 6 fragments' : 'Selected work'} · PNG
+          {awards.length ? awards.length + ' of ' + worlds.length + ' fragments' : 'Selected work'}{' '}
+          · PNG
           <br />
           1800 × 2400 px
         </p>

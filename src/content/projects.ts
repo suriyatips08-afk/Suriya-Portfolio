@@ -22,7 +22,7 @@ export interface Project {
 const frame = (name: string, alt: string): Frame => ({ src: media(name + '.webp'), alt })
 const uxTools = ['Figma', 'FigJam', 'Adobe Photoshop', 'Illustrator', 'After Effects']
 const reel = '9643755a2beb0db4af2dc8855f72a30c188ee83b/requim%20for%20the%20endgame.mp4'
-export const projects: Project[] = [
+const originals: Project[] = [
   {
     slug: 'paypal-redesign',
     title: 'PayPal Redesign',
@@ -297,4 +297,5 @@ export const brands: Project[] = [
     ],
   },
 ]
-export const portfolio = [...projects.slice(0, 2), ...brands, ...projects.slice(2)]
+export const projects = [...originals, ...brands]
+export const portfolio = [...originals.slice(0, 2), ...brands, ...originals.slice(2)]

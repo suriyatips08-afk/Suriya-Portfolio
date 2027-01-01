@@ -15,7 +15,7 @@ const labels = ['Throw colour', 'Align the grid', 'Launch a piece']
 const cues = [
   'Throw three colour fragments at the grey cards.',
   'Drag each card into its outline, or tap to snap it into place.',
-  'Launch the six project covers at the template.',
+  'Launch the nine project covers at the template.',
 ]
 const action = ['Throw', 'Snap card', 'Launch']
 const progress = (game: ReturnType<typeof newBattle>) => ({

@@ -4,7 +4,7 @@ import { gsap } from 'gsap'
 import { ArrowUpRight, Download } from 'lucide-react'
 import { worlds, useProgress } from '../worlds/progress'
 import { useUI } from '../app/store'
-import { motionQuery, remember } from '../story/opening'
+import { motionQuery } from '../story/opening'
 import { consume } from './lastFrame'
 import './ending.css'
 export function Encore() {
@@ -21,7 +21,6 @@ export function Encore() {
     )
     const unlock = () => backdrop.forEach((el) => (el.inert = false))
     const source = consume()
-    remember()
     const motion = matchMedia(motionQuery)
     const done = () => {
       unlock()
@@ -84,7 +83,8 @@ export function Encore() {
             shard.height,
           )
         } else {
-          shard.style.background = 'center/cover url("' + worlds[i % 6].p.cover.src + '")'
+          shard.style.background =
+            'center/cover url("' + worlds[i % worlds.length].p.cover.src + '")'
         }
         Object.assign(shard.style, {
           left: x + 'px',
@@ -239,7 +239,9 @@ export function Encore() {
       <div className="wrap end-note">
         <div>
           <span className="return-pixel" aria-hidden="true" /> <strong>Portfolio restored.</strong>{' '}
-          <span>{awards.length} of 6 fragments</span>
+          <span>
+            {awards.length} of {worlds.length} fragments
+          </span>
         </div>
         <div>
           <a className="pill dark" href="#poster">

@@ -17,7 +17,7 @@ test('nothing happens until input, then guided play takes 45s', () => {
       assert.equal(b.s.round, Math.min(2, Math.floor(i / hz / 15)))
       assert.equal(b.s.won, i === 45 * hz)
     }
-    assert.equal(b.s.assisted, 12)
+    assert.equal(b.s.assisted, 15)
   }
 })
 test('the boss finishes after a single input even on uneven slow frames', () => {
@@ -26,8 +26,8 @@ test('the boss finishes after a single input even on uneven slow frames', () => 
   for (let i = 0; i < 900 && !b.s.won; i++) b.step([0.016, 0.085, 0.22, 0.47][i % 4])
   assert(b.s.won)
   assert(b.s.time <= 45.01)
-  assert.equal(b.s.assisted, 11)
-  assert.equal(b.count(), 6)
+  assert.equal(b.s.assisted, 14)
+  assert.equal(b.count(), 9)
 })
 test('invalid drag can be retried and correct placement stays put through the snap', () => {
   const b = newBattle()
@@ -55,7 +55,7 @@ test('invalid drag can be retried and correct placement stays put through the sn
   b.step(1)
   b.step(0.3)
   assert.equal(b.s.round, 2)
-  for (let i = 0; i < 6; i++) b.hit()
+  for (let i = 0; i < 9; i++) b.hit()
   b.step(1)
   b.step(0.3)
   assert(b.s.won)
@@ -106,7 +106,7 @@ test('poster preserves reading order, appends unseen awards and never fabricates
   )
   assert.deepEqual(
     data.map((t) => t.w.index),
-    [1, 5, 4, 0, 2, 3],
+    [1, 5, 4, 0, 2, 3, 6, 7, 8],
   )
   assert.deepEqual(
     data.filter((t) => t.read).map((t) => t.w.index),

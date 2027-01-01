@@ -28,11 +28,11 @@ To preview the production build after installing dependencies, run `npm run buil
 
 Choose **Play game** on the home page or in **Menu**. Use `#play` to start directly, even after a previous visit. The game opens in 3D when WebGL 2 and motion are available. When 3D cannot start, it switches to the 2D game. Use `#arcade` to open 2D directly. You can click or tap any cover. On desktop, move Fuzz with WASD or the arrows, jump with Space, press E to enter a project and R to return to the centre. A highlighted button shows which project E will open.
 
-The three optional branding games are available from **Brand worlds** in the portal menu and 2D hub, or directly at `#brands`. Rotate the rose rings, balance a spray bottle and swap label strips with touch, mouse or keyboard. Their fragments are stored separately from the six story fragments.
+Rooh Afza, Cleanie and Nykaa Juniors occupy docks 07–09 in the Void. The old `#brands` link still opens a shortcut to them. Previously saved branding results join the same collection on this device.
 
-Both modes share the six worlds, assisted play, second takes, fragments and finale. The 2D game uses the original artwork and the same interaction rules. For a direct 2D world, use `#arcade/zenon` or substitute any project slug from the table below. Progress stays in the current tab when browser storage is disabled.
+Both modes share the nine worlds, assisted play, second takes, fragments and finale. The 2D game uses the original artwork and the same interaction rules. For a direct 2D world, use `#arcade/zenon` or substitute any project slug from the table below. Progress stays in the current tab when browser storage is disabled.
 
-For a quick visit, use `#work` or choose **Skip the chaos**. The home page opens the editorial portfolio on returning visits, with reduced motion or when WebGL 2 is unavailable. On supported devices, use **Replay intro** or `#intro` for the opening sequence. The menu lists every project and section. Press **Ctrl+K** on Windows or **Command+K** on Mac.
+For a quick visit, use `#work` or choose **Skip the chaos**. The home page opens the editorial portfolio with reduced motion or when WebGL 2 is unavailable. On supported devices, use **Replay intro** or `#intro` for the opening sequence. The menu lists every project and section. Press **Ctrl+K** on Windows or **Command+K** on Mac.
 
 On a phone use the hosted URL in the browser. File previews in messaging and cloud storage apps may disable scripts. In 3D, drag the joystick to move, drag across the world to look, and use the jump and interact buttons. On desktop use WASD or arrows, Space and E. The renderer starts at a lighter setting on narrow screens, touch devices up to 1180 px wide, and devices reporting limited memory or processor cores. It adjusts resolution again if frame times rise.
 
@@ -42,7 +42,7 @@ Sound is off at launch. Use the waveform in the header to enable the original pa
 
 The six 3D worlds use procedural geometry and shaders. The project art is WebP and scene textures are drawn at runtime. There are no packaged mesh files or GPU texture sets requiring Draco or KTX2 decoders. Each world loads separately on the web.
 
-A guided simulation at 30 and 60 Hz takes approximately 3 minutes 14 seconds for the scripted route. This includes six assisted portal journeys, the main interactions, the 15-second tour, boss and restoration. Network delays, reading, waiting for input and optional second takes are outside that figure. Simulation rates do not measure device frame rates.
+A guided simulation at 30 and 60 Hz takes approximately 3 minutes 47 seconds for the scripted route. This includes nine assisted portal journeys, the main interactions, the 15-second tour, boss and restoration. Network delays, reading, waiting for input and optional second takes are outside that figure. Simulation rates do not measure device frame rates.
 
 ## Inside my head and the finale
 
@@ -54,17 +54,17 @@ Use **Menu** or Command/Ctrl + K to jump to any chapter. The **15s tour** visits
 | `#journey` | Walk with Left and Right, A and D, or a swipe. Each numbered flag opens one stop from the corrected résumé. The IIT Hyderabad entry has no date. |
 | `#constellation` | Drag a star or use the arrow keys on it. Reset restores the positions. Plain list shows the same four skill groups. |
 | `#playground` | Move the line field, spawn objects or break a word into letters. Set gravity from −1g to 2g. The two physics experiments also live in the standalone Lab. |
-| `#boss` | Throw three colours, align three cards and launch six project covers. E, Space with the canvas focused, or the action button works throughout. Drag or tap cards to place them. Use P or Escape to pause. |
+| `#boss` | Throw three colours, align three cards and launch nine project covers. E, Space with the canvas focused, or the action button works throughout. Drag or tap cards to place them. Use P or Escape to pause. |
 | `#finale` | Reassemble the portfolio from the last frame of the boss. Escape or Skip finale ends the transition. A direct visit starts with the cover images. |
 | `#poster` | Download a local 1800 × 2400 PNG. No account or server is needed to render it. |
 
-The boss waits for the first move. **Guide** plays three 15-second rounds. Fuzz assists missed moves and early completion shortens the fight. **Skip boss** goes straight to the finale. Jumping in with fewer than six fragments fills the remaining slots with project covers and preserves the real collection. The menu and hidden tabs pause the action.
+The boss waits for the first move. **Guide** plays three 15-second rounds. Fuzz assists missed moves and early completion shortens the fight. **Skip boss** goes straight to the finale. Jumping in with fewer than nine fragments fills the remaining slots with project covers and preserves the real collection. The menu and hidden tabs pause the action.
 
-The poster lists case visits in order, followed by any remaining collected fragments and then unvisited work. The route code uses the six project numbers in the order shown in the worlds table below. A solid orange marker means completed, an orange outline means skipped, and an ink outline means no fragment. A fresh visitor gets a project index. The artwork and visit history stay in the browser.
+The poster lists case visits in order, followed by any remaining collected fragments and then unvisited work. The route code uses the nine project numbers in the order shown in the worlds table below. A solid orange marker means completed, an orange outline means skipped, and an ink outline means no fragment. A fresh visitor gets a project index. The artwork and visit history stay in the browser.
 
 The home page opens as the editorial portfolio with reduced motion or unavailable WebGL 2. The illustrations, Lab, poster and boss use SVG and Canvas 2D and have direct links. Reduced motion also bypasses the fight and the reassembly animation. The contact form launches the rocket only after FormSubmit returns a successful HTTP response with a positive JSON confirmation. On errors the draft remains available for retry. An accepted submission is separate from inbox delivery.
 
-## Play the six worlds
+## Play the nine worlds
 
 A portal opens a short interaction built around a design decision. Use **Menu** or Command/Ctrl + K and choose **Play** beside a project. The project entry opens its case directly. With reduced motion or no WebGL 2, the legacy `#world/` links in this table open the matching studies. Use **Play game** or the `#arcade/` links to play in 2D.
 
@@ -76,12 +76,15 @@ A portal opens a short interaction built around a design decision. Use **Menu** 
 | `#world/colonial-parkway` | Hold to draw a bridge under panels 02, 06 and 07. Move sideways to bend the line. | Continuity | Choose a steeper route for the car. |
 | `#world/life-below-water` | Swim under the arch, coast and look up. | Contrast | Set the timing of the reveal. |
 | `#world/requiem-for-the-endgame` | Hold to rewind. Release when the marker enters the gold band. | Timing | Hold for a longer pause before the cut. |
+| `#world/rooh-afza` | Align the three rings of the rose mark. | Identity | Start from different angles. |
+| `#world/cleanie` | Balance a spray bottle at three fill levels. | Balance | Find new balance points. |
+| `#world/nykaa-juniors` | Swap strips to rebuild the shampoo label. | Rhythm | Solve a different shuffle. |
 
-Start with a tap, a drag, E or Space. Use the horizontal arrows to adjust a move. The reef has its own controls below. **Guide** or **Auto swim** plays through an interaction. P or Escape opens pause, where you can restart or return to the Void. The menu and hidden tabs suspend play.
+For the first six worlds, start with a tap, a drag, E or Space. Use the horizontal arrows to adjust a move. The reef has its own controls below. **Guide** or **Auto swim** plays through an interaction. P or Escape opens pause, where you can restart or return to the Void. The menu and hidden tabs suspend play.
 
-Each first take lasts about 18 seconds after input. The six add up to about 108 seconds of play. Completing a take opens a case and unlocks an optional pass of up to 12 seconds. **Skip to case** awards the same fragment and leaves the original take available. Missed moves get a gentle assist. There are no lives or penalties.
+The first six interactions last about 18 seconds each, with optional second takes of up to 12 seconds. The three branding puzzles are untimed. **Guide** solves them in about 5–8 seconds each. You can stop the guide, restart the puzzle or use Escape to return to the hub. **Skip to case** awards the fragment and leaves the puzzle available. Completed fragments stay completed when replayed.
 
-**Continue** guides Fuzz to the next uncollected portal, wrapping around the project list. After six fragments, the link leads to Inside my head. Visits and fragments are separate. Reading a case directly leaves the collection unchanged. The browser keeps one entry per project under `suriya:fragments:v1`, including prior reef progress. Replays preserve completed entries. With storage blocked, progress lasts until reload.
+**Continue** guides Fuzz to the next uncollected portal, wrapping around the project list. After nine fragments, the link leads to Inside my head. Visits and fragments are separate. Reading a case directly leaves the collection unchanged. The browser keeps one entry per project under `suriya:fragments:v1`, including prior reef progress. Replays preserve completed entries. With storage blocked, progress lasts until reload.
 
 The PayPal layout uses the redesign screens and accepts no payment data. The Zenon balance is a design exercise using the shield illustration. See the study for the actual mobile prototype. The clearing and bridge are interactive interpretations of the environment and storyboard. The film exercise uses stills and the credited poster. Full films only play on request.
 
@@ -101,7 +104,7 @@ The camera follows the arch, the blue cups on the seabed and the litter suspende
 
 A typical dive lasts about 18 seconds after the first input. **Auto swim** guides the camera. A gentle current carries the camera forward if you let go early. Missing the cue has no penalty. The menu and background tabs pause playback. The controls stay available if sound is off.
 
-## Read the six studies
+## Read the nine studies
 
 Open **Work** or use the command menu. Every case has a direct link, a chapter bar and a copy link control. The text is selectable. Open an image to enlarge it and use the arrow keys or the viewer buttons to browse. Escape closes the viewer.
 
@@ -113,14 +116,17 @@ Open **Work** or use the command menu. Every case has a direct link, a chapter b
 | `#work/colonial-parkway` | Read the nine-frame storyboard, compare compositions and open the source PDF. |
 | `#work/life-below-water` | Select one of six reef stills to study the camera movement and jump into the animation. |
 | `#work/requiem-for-the-endgame` | Inspect nine key shots and start the original film on request. Streaming the film may use about 357 MB. |
+| `#work/rooh-afza` | Rose mark, trilingual wordmark and bottle label. |
+| `#work/cleanie` | Spray bottle form and label design. |
+| `#work/nykaa-juniors` | Mango shampoo packaging and label. |
 
 The Zenon study uses the designer’s Behance screenshots and mobile mockups. The prototype contains placeholder copy, and the phone number and code are masked in both recovery images. The navigation map describes the wider product concept. The study separates the research plan from the interview notes.
 
-Each portal has an animated miniature. Opening a study adds a check mark to that portal, colours one letter of SURIYA and updates the count in Portals. These visits are stored in the browser under `suriya:read:v1`. They carry no game rewards. Fuzz stretches before falling asleep, responds to taps and leaves a short trail when moving.
+Each portal has an animated miniature. Opening a study adds a check mark to that portal, lights its walkway and updates the count in Portals. These visits are stored in the browser under `suriya:read:v1`. They carry no game rewards. Fuzz stretches before falling asleep, responds to taps and leaves a short trail when moving.
 
 ## Play the Void
 
-Open the site with `#void` to go straight to Fuzz, `#intro` to see the break first, or `#top` for the editorial page. WebGL 2 and motion enabled are needed for 3D. The 2D game is available at `#arcade`. On a phone, the camera frames the two central covers. Drag sideways or choose **Portals** to reach the others.
+Open the site with `#void` to go straight to Fuzz, `#intro` to see the break first, or `#top` for the editorial page. WebGL 2 and motion enabled are needed for 3D. The 2D game is available at `#arcade`. On a phone, the camera frames the centre of the hub. Drag sideways or choose **Portals** to reach the others.
 
 | Action | Keyboard and mouse | Touch |
 | --- | --- | --- |
@@ -138,11 +144,11 @@ Each portal leads to its own world. Use **Back to the Void** or Escape in a proj
 
 ## Review the opening
 
-A first visit to the base URL holds the template for three seconds, or until a pointer movement, tap, key or scroll starts the sequence. The full timeline is 9.8 seconds, with a 200 ms hold on the cracks and a three-second camera drop. Slower connections may briefly hold while the lazy module becomes ready. If the 3D scene fails to load or the graphics context is lost, the 2D hub takes over.
+Each visit to the base URL holds the template for three seconds, or until a pointer movement, tap, key or scroll starts the sequence. The full timeline is 9.8 seconds, with a 200 ms hold on the cracks and a three-second camera drop. Slower connections may briefly hold while the lazy module becomes ready. If the 3D scene fails to load or the graphics context is lost, the 2D hub takes over.
 
-Use #intro to replay or #top to open the clean homepage. A completed or skipped visit is remembered on that device if storage is available. Use Replay intro in the menu or footer to watch again. With reduced motion or without WebGL 2, the clean page opens directly and the replay link is hidden.
+Use `#intro` to replay or link to `#top` for the clean homepage. Reloading the homepage or `#void` restarts the intro on supported browsers. Direct case links, project docks and the other sections keep their destinations. Skipping the intro never clears fragments.
 
-The name, navigation, menu and Skip the chaos stay accessible throughout. Escape exits the opening. Pause and the menu suspend the timeline. Camera shake and sound start off. Each of the three opening cards is a direct link to its case study. All six cases are available in the menu.
+The name, navigation, menu and Skip the chaos stay accessible throughout. Escape exits the opening. Pause and the menu suspend the timeline. Camera shake and sound start off. Each of the three opening cards is a direct link to its case study. All nine cases are available in the menu.
 
 ## Build for GitHub Pages
 
@@ -171,7 +177,7 @@ npx playwright install --with-deps chromium firefox
 npm test
 ```
 
-The Node tests check case assets, document links, visit persistence, boss timing, drag and drop, gravity, local poster ordering and FormSubmit acceptance. World tests run the main and optional takes at 24, 30, 60 and 120 Hz. They check taps, holds, timed releases, guided play, fragment order, concurrent tabs and the next portal. Dive tests cover movement, water resistance, the release cue, touch gestures, assisted completion, the optional take, slow foreground frames, the award and blocked storage. They verify seven sheet sizes, projection and texture coordinates, shared seams and Rapier convex colliders. They also run manual and guided jumps to each dock, route changes, recovery, interruption and expression checks. The browser suite configures 1440 px and 375 px layouts for Chromium and Firefox, with reduced motion at 375 px. The routing checks include forced reduced motion, disabled WebGL, the full opening, portal selection, an E-key world visit, return and skip. Only 3D playback tests require WebGL 2 and skip on unsupported devices. The suite also checks direct 2D links, the home page game button and fallback navigation. The suite exercises all six projects, navigation, a timed cold visit to PayPal, the gallery, lab, keyboard commands, console error checks and contact states. FormSubmit is intercepted locally during the tests. The regular form sends a real message. Only perform a live delivery test with the owner’s permission.
+The Node tests check case assets, document links, visit persistence, boss timing, drag and drop, gravity, local poster ordering and FormSubmit acceptance. World tests run the main and optional takes at 24, 30, 60 and 120 Hz. They check taps, holds, timed releases, guided play, fragment order, concurrent tabs and the next portal. Dive tests cover movement, water resistance, the release cue, touch gestures, assisted completion, the optional take, slow foreground frames, the award and blocked storage. They verify seven sheet sizes, projection and texture coordinates, shared seams and Rapier convex colliders. They also run manual and guided jumps to each dock, route changes, recovery, interruption and expression checks. The browser suite configures 1440 px and 375 px layouts for Chromium and Firefox, with reduced motion at 375 px. The routing checks include forced reduced motion, disabled WebGL, the full opening, portal selection, an E-key world visit, return and skip. Only 3D playback tests require WebGL 2 and skip on unsupported devices. The suite also checks direct 2D links, the home page game button and fallback navigation. The suite exercises all nine projects, navigation, a timed cold visit to PayPal, the gallery, lab, keyboard commands, console error checks and contact states. FormSubmit is intercepted locally during the tests. The regular form sends a real message. Only perform a live delivery test with the owner’s permission.
 
 ## Source map
 
@@ -186,7 +192,7 @@ The Node tests check case assets, document links, visit persistence, boss timing
 - src/worlds/World.tsx loads the chosen scene. Player.tsx manages the controls and stage.ts builds the shared Three.js stage. clock.ts advances each interaction in small time steps. wallet.ts, balance.ts, clearing.ts, parkway.ts and shutter.ts define the five new scenes. Each scene uses local WebP images and runtime geometry.
 - src/worlds/water contains the camera simulation, input mapping, HUD, adaptive renderer, procedural reef geometry and GLSL shaders. src/worlds/progress.ts separates fragment awards from reading history.
 - src/portfolio contains the masthead, gallery, case reader, background, six Lab experiments and contact form.
-- src/studies contains each project narrative, the gallery and interactive comparisons, and the time-coded film stills. src/void/miniatures.ts builds the six animated objects and the landing trail.
+- src/studies contains each project narrative, the gallery and interactive comparisons, and the time-coded film stills. src/void/miniatures.ts builds the nine animated objects and the landing trail.
 - src/app contains the menu, preferences and opt-in score and spatial effects. public/audio/SOURCES.md lists the sources.
 - public/assets/media contains the supplied artwork and local films, the corrected résumé and project images. PayPal phone screens come from the 2025 poster. The Colonial Parkway stills are from the nine-page sequence. Requiem for the Endgame uses its original remote source only on request. It may use about 357 MB.
 - The interface uses React 18, TypeScript, Vite, Zustand, Howler, GSAP, Three.js, React Three Fiber and Rapier. Bricolage Grotesque, Inter and JetBrains Mono are served locally with licences in public/licenses.

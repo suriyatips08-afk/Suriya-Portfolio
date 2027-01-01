@@ -4,12 +4,24 @@ import { media } from '../content/profile'
 import { caseLink, type Project } from '../content/projects'
 import { effect } from '../app/audio'
 import { useUI } from '../app/store'
-import { bonus, stamp } from './brandRoutes'
+import { brandWorlds } from './brandRoutes'
+import { gameLink, useProgress, type WorldInfo } from './progress'
+import { canEnter } from '../story/opening'
 import './branding.css'
 
-type GameProps = { win: () => void; project: Project }
-function Rose({ win }: GameProps) {
-  const [steps, turn] = useState([5, 2, 4])
+type GameProps = { win: () => void; project: Project; guide: boolean; second: boolean }
+function Rose({ win, guide, second }: GameProps) {
+  const [steps, turn] = useState(second ? [3, 6, 2] : [5, 2, 4])
+  function rotate(i: number) {
+    const next = steps.map((n, k) => (k === i ? n + 1 : n))
+    turn(next)
+    if (next.every((n) => n === 8)) win()
+  }
+  useEffect(() => {
+    if (!guide) return
+    const timer = setTimeout(() => rotate(steps.findIndex((n) => n < 8)), 600)
+    return () => clearTimeout(timer)
+  }, [guide, steps])
   const rings = ['Outer', 'Middle', 'Inner']
   return (
     <>
@@ -31,11 +43,7 @@ function Rose({ win }: GameProps) {
             key={i}
             disabled={s === 8}
             aria-label={rings[i] + ' ring, ' + (8 - s) + ' turns remaining'}
-            onClick={() => {
-              const next = steps.map((n, k) => (k === i ? n + 1 : n))
-              turn(next)
-              if (next.every((n) => n === 8)) win()
-            }}
+            onClick={() => rotate(i)}
           >
             {s === 8 ? <Check size={18} /> : <RotateCw size={16} />} {rings[i]} · {8 - s}
           </button>
@@ -46,11 +54,26 @@ function Rose({ win }: GameProps) {
   )
 }
 
-function Balance({ win, project }: GameProps) {
+function Balance({ win, project, guide, second }: GameProps) {
   const [stage, advance] = useState(0)
   const [position, move] = useState(5)
   const [hint, show] = useState(false)
-  const target = [2, 8, 4][stage]
+  const target = (second ? [7, 1, 6] : [2, 8, 4])[stage]
+  function lock() {
+    if (position !== target) return show(true)
+    if (stage === 2) return win()
+    advance(stage + 1)
+    move(5)
+    show(false)
+  }
+  useEffect(() => {
+    if (!guide) return
+    const timer = setTimeout(
+      () => (position === target ? lock() : move(position + Math.sign(target - position))),
+      position === target ? 650 : 420,
+    )
+    return () => clearTimeout(timer)
+  }, [guide, position, stage])
   const tilt = (position - target) * 1.6
   const message = tilt === 0 ? 'Level. Lock the base.' : tilt < 0 ? 'Slide right →' : '← Slide left'
   return (
@@ -79,22 +102,7 @@ function Balance({ win, project }: GameProps) {
             show(false)
           }}
         />
-        <button
-          onClick={() => {
-            if (tilt) {
-              show(true)
-              return
-            }
-            if (stage === 2) win()
-            else {
-              advance(stage + 1)
-              move(5)
-              show(false)
-            }
-          }}
-        >
-          Lock base · {stage + 1}/3
-        </button>
+        <button onClick={lock}>Lock base · {stage + 1}/3</button>
       </div>
       <small role="status">
         {hint ? 'Off balance. ' : ''}
@@ -104,9 +112,26 @@ function Balance({ win, project }: GameProps) {
   )
 }
 
-function Mango({ win, project }: GameProps) {
-  const [order, set] = useState([3, 0, 5, 2, 1, 4])
+function Mango({ win, project, guide, second }: GameProps) {
+  const [order, set] = useState(second ? [5, 3, 1, 4, 0, 2] : [3, 0, 5, 2, 1, 4])
   const [first, pick] = useState(-1)
+  function swap(i: number) {
+    if (first === -1) return pick(i)
+    const next = order.slice()
+    next[first] = order[i]
+    next[i] = order[first]
+    set(next)
+    pick(-1)
+    if (next.every((id, k) => id === k)) win()
+  }
+  useEffect(() => {
+    if (!guide) return
+    const timer = setTimeout(
+      () => swap(first < 0 ? order.findIndex((n, i) => n !== i) : order.indexOf(first)),
+      780,
+    )
+    return () => clearTimeout(timer)
+  }, [guide, order, first])
   const labels = ['Logo', 'Juniors', 'Leaves', 'Mango', 'Shampoo', 'Icons']
   return (
     <>
@@ -118,18 +143,7 @@ function Mango({ win, project }: GameProps) {
               key={i}
               aria-label={'Slot ' + (i + 1) + ', ' + labels[n]}
               aria-pressed={i === first}
-              onClick={() => {
-                if (first === -1) {
-                  pick(i)
-                  return
-                }
-                const next = order.slice()
-                next[first] = n
-                next[i] = order[first]
-                set(next)
-                pick(-1)
-                if (next.every((id, k) => id === k)) win()
-              }}
+              onClick={() => swap(i)}
               style={{
                 backgroundImage: 'url(' + project.gallery![0].src + ')',
                 backgroundPosition: 'center ' + 20 * n + '%',
@@ -154,13 +168,25 @@ function Mango({ win, project }: GameProps) {
   )
 }
 
-type Bonus = (typeof bonus)[number]
 const games: Record<string, React.ComponentType<GameProps>> = {
   'rooh-afza': Rose,
   cleanie: Balance,
   'nykaa-juniors': Mango,
 }
-export default function BrandGames({ world }: { world?: Bonus }) {
+export default function BrandGames({
+  world,
+  flat = false,
+  second = false,
+}: {
+  world?: WorldInfo
+  flat?: boolean
+  second?: boolean
+}) {
+  const awards = useProgress((s) => s.awards)
+  const award = useProgress((s) => s.award)
+  const [guide, assist] = useState(false)
+  const back = flat ? '#arcade' : '#void'
+  const collected = (w: WorldInfo) => awards.some((a) => a.slug === w.p.slug)
   const [round, reset] = useState(0)
   const [won, finish] = useState(false)
   const menu = useUI((s) => s.menu)
@@ -171,7 +197,7 @@ export default function BrandGames({ world }: { world?: Bonus }) {
     const sync = () => hide(document.hidden)
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !useUI.getState().menu && !e.defaultPrevented)
-        location.hash = world ? '#brands' : '#play'
+        location.hash = world ? back : '#play'
     }
     document.addEventListener('visibilitychange', sync)
     document.addEventListener('keydown', key)
@@ -179,7 +205,7 @@ export default function BrandGames({ world }: { world?: Bonus }) {
       document.removeEventListener('visibilitychange', sync)
       document.removeEventListener('keydown', key)
     }
-  }, [world])
+  }, [world, back])
   useEffect(() => {
     if (!won || !world || menu || hidden) return
     const timer = setTimeout(() => location.replace(caseLink(world.p)), 1800)
@@ -194,16 +220,19 @@ export default function BrandGames({ world }: { world?: Bonus }) {
         <h1>
           Brand worlds<span>.</span>
         </h1>
-        <p>Three bonus games · {bonus.filter((w) => stamp(w.p)).length}/3 fragments</p>
+        <p>
+          {brandWorlds.filter(collected).length}/3 branding fragments · {awards.length}/9 in the
+          Void
+        </p>
         <div className="brand-doors">
-          {bonus.map((w) => (
-            <a key={w.url} href={w.url}>
+          {brandWorlds.map((w) => (
+            <a key={w.route} href={gameLink(w, !canEnter())}>
               <img alt="" src={w.p.cover.src} />
               <span className="mono">
-                {w.p.title} {stamp(w.p) ? ' · ' + w.fragment + ' ✓' : ''}
+                {w.p.title} {collected(w) ? ' · ' + w.fragment + ' ✓' : ''}
               </span>
               <h2>
-                {w.name} <ArrowUpRight />
+                {w.game} <ArrowUpRight />
               </h2>
             </a>
           ))}
@@ -214,8 +243,8 @@ export default function BrandGames({ world }: { world?: Bonus }) {
   return (
     <main className={'bench bench-' + world.p.slug} tabIndex={-1} ref={root}>
       <nav className="wrap">
-        <a href="#brands">← Brand worlds</a>
-        <a href={caseLink(world.p)} onClick={() => stamp(world.p, false)}>
+        <a href={back}>← The Void</a>
+        <a href={caseLink(world.p)} onClick={() => award('skipped', world.p)}>
           Skip to case ↗
         </a>
       </nav>
@@ -223,7 +252,7 @@ export default function BrandGames({ world }: { world?: Bonus }) {
         <span className="mono">
           {world.p.title} / {world.fragment}
         </span>
-        <h1>{world.name}</h1>
+        <h1>{world.game}</h1>
         {won ? (
           <div className="brand-win" role="status">
             <img src={media('fuzz.webp')} alt="Fuzz" />
@@ -236,16 +265,29 @@ export default function BrandGames({ world }: { world?: Bonus }) {
           <>
             <Game
               key={round}
+              guide={guide && !menu && !hidden}
+              second={second}
               project={world.p}
               win={() => {
-                stamp(world.p, true)
+                award('completed', world.p)
                 finish(true)
                 effect('piece')
               }}
             />
-            <button className="bench-reset" onClick={() => reset(round + 1)}>
-              Restart
-            </button>
+            <div className="bench-tools">
+              <button className="bench-reset" aria-pressed={guide} onClick={() => assist(!guide)}>
+                {guide ? 'Stop guide' : 'Guide'}
+              </button>
+              <button
+                className="bench-reset"
+                onClick={() => {
+                  assist(false)
+                  reset(round + 1)
+                }}
+              >
+                Restart
+              </button>
+            </div>
           </>
         )}
       </div>

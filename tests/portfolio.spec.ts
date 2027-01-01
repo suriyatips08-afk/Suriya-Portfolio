@@ -7,6 +7,9 @@ const names = [
   'Colonial Parkway',
   'Life Below Water',
   'Requiem for the Endgame',
+  'Rooh Afza',
+  'Cleanie',
+  'Nykaa Juniors',
 ]
 const slugs = [
   'paypal-redesign',
@@ -15,6 +18,9 @@ const slugs = [
   'colonial-parkway',
   'life-below-water',
   'requiem-for-the-endgame',
+  'rooh-afza',
+  'cleanie',
+  'nykaa-juniors',
 ]
 const errors = new WeakMap<object, string[]>()
 test.beforeEach(async ({ page }) => {
@@ -47,10 +53,12 @@ test('open a case from a cold start and read all nine', async ({ page }) => {
     'Rooh Afza',
     'Cleanie',
     'Nykaa Juniors',
-    ...names.slice(2),
+    ...names.slice(2, 6),
   ]) {
     await expect(page.locator('#case h1')).toHaveText(name)
-    await expect(page.locator('#case')).toContainText(names.includes(name) ? 'My role' : 'Scope')
+    await expect(page.locator('#case')).toContainText(
+      names.slice(0, 6).includes(name) ? 'My role' : 'Scope',
+    )
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
@@ -138,7 +146,7 @@ test('reduced motion always opens the editorial page', async ({ page }) => {
     requests.some((r) => /shatter-|engine-|react-three-rapier|trap.wav|fuzz-intro/.test(r)),
   ).toBe(false)
 })
-test('a missing WebGL context offers all six cases without replay', async ({ page }) => {
+test('a missing WebGL context offers all nine cases without replay', async ({ page }) => {
   await page.addInitScript(() => {
     const get = HTMLCanvasElement.prototype.getContext
     HTMLCanvasElement.prototype.getContext = function (
@@ -160,7 +168,7 @@ test('a missing WebGL context offers all six cases without replay', async ({ pag
     await expect(page.locator('.dive,.fragment-line')).toHaveCount(0)
   }
   await page.goto('./#void')
-  await expect(page.locator('.arc-gate')).toHaveCount(6)
+  await expect(page.locator('.arc-gate')).toHaveCount(9)
   await page.locator('.arc-heading a[href="#top"]').click()
   await page.reload()
   await page.locator('.hero-actions .play-game').click()
@@ -173,11 +181,11 @@ test('a missing WebGL context offers all six cases without replay', async ({ pag
   await expect(page.locator('.studio')).toHaveAttribute('data-stage', 'play')
   await page.getByRole('button', { name: 'Skip to case' }).click()
   await expect(page.locator('#case h1')).toHaveText(names[0])
-  await expect(page.locator('.fragment-line')).toContainText('1/6')
+  await expect(page.locator('.fragment-line')).toContainText('1/9')
   await page.locator('.study-top a').click()
   await expect(page.locator('.arc-open')).toHaveAttribute('href', '#arcade/zenon')
 })
-test('explicit 2D links keep game controls and all six cases without loading 3D code', async ({
+test('explicit 2D links keep game controls and all nine cases without loading 3D code', async ({
   page,
 }) => {
   test.setTimeout(100000)
@@ -185,15 +193,17 @@ test('explicit 2D links keep game controls and all six cases without loading 3D 
   page.on('request', (r) => requested.push(r.url()))
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('./#play')
-  await expect(page.locator('.arc-gate')).toHaveCount(6)
+  await expect(page.locator('.arc-gate')).toHaveCount(9)
   for (const [i, slug] of slugs.entries()) {
     await page.locator('.arc-gate[href="#arcade/' + slug + '"]').click()
-    await expect(page.locator('.dive[data-stage=ready]')).toBeVisible({ timeout: 16000 })
-    await page.getByRole('button', { name: 'Skip to case' }).click()
+    await expect(page.locator(i < 6 ? '.dive[data-stage=ready]' : '.bench')).toBeVisible({
+      timeout: 16000,
+    })
+    await page.getByText('Skip to case').first().click()
     await expect(page.locator('#case h1')).toHaveText(names[i])
-    await expect(page.locator('.fragment-line')).toContainText(i + 1 + '/6')
+    await expect(page.locator('.fragment-line')).toContainText(i + 1 + '/9')
     await page.keyboard.press('Escape')
-    await expect(page.locator('.arc-count')).toContainText(i + 1 + '/6')
+    await expect(page.locator('.arc-count')).toContainText(i + 1 + '/9')
   }
   await expect(page.locator('.arc-open')).toHaveAttribute('href', '#inside')
   expect(
@@ -227,9 +237,15 @@ test('pause, command menu, skip and replay', async ({ page }) => {
   await page.locator('.replay').click()
   await page.getByRole('link', { name: 'Skip the chaos' }).click()
   await expect(page.locator('#main')).toBeFocused()
-  await page.goto('./')
-  await expect(page.locator('.tile')).toHaveCount(9)
-  await expect(page.locator('.trap')).toHaveCount(0)
+  await page.evaluate(() => localStorage.setItem('suriya:opening-seen:v1', 'yes'))
+  await page.reload()
+  await expect(page.locator('.trap')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#main')).toBeVisible()
+  await page.goto('./?return=1')
+  await expect(page.locator('.trap')).toBeVisible()
+  await page.reload()
+  await expect(page.locator('.trap')).toBeVisible()
 })
 test('full shatter reaches the Void and the PayPal portal', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
@@ -240,12 +256,12 @@ test('full shatter reaches the Void and the PayPal portal', async ({ page }) => 
   test.setTimeout(60000)
   await expect(page.locator('.sample-link')).toHaveCount(3)
   await expect(page.locator('.space')).toBeVisible({ timeout: 14500 })
-  await expect(page.locator('.trap')).toHaveCount(0, { timeout: 9000 })
+  await expect(page.locator('.trap')).toHaveCount(0, { timeout: 18000 })
   const stage = page.locator('.void-stage[data-ready=true][data-active=true]')
   await expect(stage).toBeVisible({ timeout: 12000 })
   await expect(stage.locator('canvas')).toBeFocused()
   await page.keyboard.press('m')
-  await expect(page.locator('.portal-options button')).toHaveCount(6)
+  await expect(page.locator('.portal-options button')).toHaveCount(9)
   await page
     .locator('.portal-options')
     .getByRole('button', { name: /PayPal Redesign/ })
@@ -351,25 +367,27 @@ test('each portal earns one fragment and the last leads to Inside my head', asyn
   test.skip((await page.locator('.replay').count()) === 0, 'WebGL 2 unavailable')
   for (const [i, slug] of slugs.entries()) {
     await page.goto('./#world/' + slug)
-    await expect(page.locator('.dive[data-stage=ready]')).toBeVisible({ timeout: 16000 })
-    if (i !== 4) {
+    await expect(page.locator(i < 6 ? '.dive[data-stage=ready]' : '.bench')).toBeVisible({
+      timeout: 16000,
+    })
+    if (i < 6 && i !== 4) {
       await page.keyboard.press('e')
       await expect(page.locator('.studio')).toHaveAttribute('data-stage', 'play')
       await page.keyboard.press('p')
       await page.getByRole('button', { name: 'Restart' }).click()
       await expect(page.locator('.studio')).toHaveAttribute('data-stage', 'ready')
     }
-    await page.getByRole('button', { name: 'Skip to case' }).click()
+    await page.getByText('Skip to case').first().click()
     await expect(page.locator('#case h1')).toHaveText(names[i])
     const line = page.locator('.fragment-line')
-    await expect(line).toContainText(i + 1 + '/6')
+    await expect(line).toContainText(i + 1 + '/9')
     await expect(line.locator('a').last()).toHaveAttribute(
       'href',
-      i === 5 ? '#inside' : '#void/' + slugs[i + 1],
+      i === 8 ? '#inside' : '#void/' + slugs[i + 1],
     )
   }
   await page.reload()
-  await expect(page.locator('.fragment-line')).toContainText('6/6')
+  await expect(page.locator('.fragment-line')).toContainText('9/9')
 })
 
 test('Act 3 supports keyboard exploration, plain skills, gravity and reset', async ({ page }) => {
@@ -486,11 +504,11 @@ test('brand filter, artwork, and direct case links', async ({ page }) => {
   await expect(page.locator('#case h1')).toHaveText('Nykaa Juniors')
 })
 
-test('play and revisit the three bonus brand worlds', async ({ page }) => {
+test('play and revisit the three integrated brand worlds', async ({ page }) => {
   test.setTimeout(70000)
-  await page.goto('./#brands')
+  await page.goto('./#arcade')
   for (const slug of ['rooh-afza', 'cleanie', 'nykaa-juniors']) {
-    await page.locator('.brand-doors a[href="#world/' + slug + '"]').click()
+    await page.locator('.arc-gate[href="#arcade/' + slug + '"]').click()
     await expect(page.locator('.bench')).toBeVisible()
     await expect(page.locator('.bench')).toHaveJSProperty(
       'scrollWidth',
@@ -519,13 +537,17 @@ test('play and revisit the three bonus brand worlds', async ({ page }) => {
       }
     }
     await expect(page.locator('.brand-win')).toBeVisible()
-    await expect(page.locator('.fragment-line')).toContainText('Completed')
-    await page.locator('.fragment-line a').click()
+    await expect(page.locator('.fragment-line a').first()).toHaveAttribute(
+      'href',
+      '#arcade/' + slug + '/second-take',
+    )
+    await page.keyboard.press('Escape')
+    await expect(page.locator('.arc-field')).toBeVisible()
   }
   await page.reload()
-  await expect(page.locator('.brand-room')).toContainText('3/3')
-  await page.locator('.brand-doors a').first().click()
+  await expect(page.locator('.arc-count')).toContainText('3/9')
+  await page.locator('.arc-gate[href="#arcade/rooh-afza"]').click()
   await page.getByRole('button', { name: 'Restart' }).click()
   await page.getByText('Skip to case').click()
-  await expect(page.locator('.fragment-line')).toContainText('Completed')
+  await expect(page.locator('.fragment-line')).toContainText('Realign the rose')
 })

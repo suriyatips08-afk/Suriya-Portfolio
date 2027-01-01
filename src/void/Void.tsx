@@ -249,16 +249,19 @@ export default function Void({
       <div className="void-bar">
         <button
           className="portal-select"
-          title={awards.length + ' of 6 design fragments · Choose a portal (M)'}
+          title={awards.length + ' of ' + worlds.length + ' design fragments · Choose a portal (M)'}
           aria-label="Choose a portal"
           onClick={() => show('portals')}
         >
           <Grip size={21} />
-          Portals <span>{awards.length}/6</span>
+          Portals{' '}
+          <span>
+            {awards.length}/{worlds.length}
+          </span>
         </button>
         <div className="void-message" aria-live="polite" aria-atomic="true">
           {ready &&
-            (awards.length === 6 && focusId < 0 ? (
+            (awards.length === worlds.length && focusId < 0 ? (
               <a href="#inside" className="pill accent">
                 Inside my head <ArrowUpRight size={18} />
               </a>
@@ -333,13 +336,13 @@ export default function Void({
           {panel === 'portals' ? (
             <>
               <p>
-                Choose a cover to guide Fuzz. {awards.length}/6 fragments collected ·{' '}
-                {visited.length}/6 studies opened.
+                Choose a cover to guide Fuzz. {awards.length}/{worlds.length} fragments collected ·{' '}
+                {visited.length}/{worlds.length} studies opened.
               </p>
               <a className="pill dark" href="#inside">
                 Inside my head <ArrowUpRight size={18} />
               </a>
-              <a className="pill" href="#brands">3 brand worlds <ArrowUpRight size={18} /></a>
+
               <div className="portal-options">
                 {projects.map((p, i) => (
                   <button key={p.slug} disabled={!ready} onClick={() => choose(i)}>

@@ -5,7 +5,6 @@ import { performanceTrack, WAIT, BREAK, DROP, END } from './perform'
 import { createFoley } from './sound'
 import type { Fall } from './shatter'
 
-const memory = 'suriya:opening-seen:v1'
 export const motionQuery = '(prefers-reduced-motion: reduce)'
 let available: boolean | undefined
 function openGL(canvas: HTMLCanvasElement, lite: boolean) {
@@ -42,20 +41,14 @@ export function canEnter() {
   return available
 }
 export function requested() {
-  if (location.hash) return location.hash === '#intro' && canEnter()
-  try {
-    if (localStorage.getItem(memory) === 'yes') return false
-  } catch {
-    /* Treat as a first visit. */
-  }
-  return canEnter()
-}
-export function remember() {
-  try {
-    localStorage.setItem(memory, 'yes')
-  } catch {
-    /* Storage is optional. */
-  }
+  const { hash } = location
+  // The intro ends at #void or #top. Refreshing either starts a fresh visit.
+  const refresh =
+    (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)
+      ?.type === 'reload'
+  return (
+    (!hash || hash === '#intro' || (refresh && (hash === '#top' || hash === '#void'))) && canEnter()
+  )
 }
 export function startOpening(
   root: HTMLElement,
@@ -107,7 +100,6 @@ export function startOpening(
       return
     }
     done = true
-    remember()
     location.replace('#arcade')
   }
   const frozen = () => paused || document.hidden || useUI.getState().menu

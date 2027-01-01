@@ -21,7 +21,9 @@ export default function Arcade() {
       ball = player.current!
     const entries = Array.from(field.querySelectorAll<HTMLAnchorElement>('.arc-gate'))
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    let x = 0.5,
+    const homeX = () =>
+      getComputedStyle(field).gridTemplateColumns.split(' ').length === 3 ? 0.318 : 0.5
+    let x = homeX(),
       y = 0.5,
       vx = 0,
       vy = 0,
@@ -124,7 +126,8 @@ export default function Arcade() {
       }
       if (e.code === 'KeyR') {
         stop()
-        x = y = 0.5
+        x = homeX()
+        y = 0.5
         position()
         return
       }
@@ -181,7 +184,7 @@ export default function Arcade() {
               <i key={w.index} className={awards.some((a) => a.slug === w.p.slug) ? 'won' : ''} />
             ))}
           </span>
-          <a href="#brands">Brand worlds ↗</a> {awards.length}/6 fragments
+          {awards.length}/{worlds.length} fragments
         </div>
         <a href="#top">
           Portfolio <FastForward size={17} />
@@ -192,7 +195,7 @@ export default function Arcade() {
         ref={board}
         tabIndex={0}
         role="group"
-        aria-label="Choose a world or move Fuzz with WASD or the arrow keys. Space jumps. E enters. R returns to the centre."
+        aria-label="Choose a world or move Fuzz with WASD or the arrow keys. Space jumps. E enters. R resets Fuzz."
       >
         <div className="arc-orbits" aria-hidden="true">
           <i />

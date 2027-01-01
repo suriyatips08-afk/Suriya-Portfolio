@@ -19,6 +19,9 @@ const covers = [
   'colonial-frame',
   'life-below-water',
   'requiem-endgame',
+  'brand-rose',
+  'brand-spray',
+  'brand-mango',
 ].map((x) => media + x + '.webp')
 const statics = readdirSync(dir + '/static')
 function chunk(prefix) {
@@ -84,7 +87,14 @@ for (const [label, files] of [
   console.log(label, n, 'bytes before compression')
   assert(n < 3_000_000)
 }
-const moreCovers = ['zenon', 'colonial-frame', 'requiem-endgame'].map((x) => media + x + '.webp')
+const moreCovers = [
+  'zenon',
+  'colonial-frame',
+  'requiem-endgame',
+  'brand-rose',
+  'brand-spray',
+  'brand-mango',
+].map((x) => media + x + '.webp')
 const withFall = total([...base, ...intro, ...engine, ...moreCovers], true)
 console.log(
   'Additional on-demand 3D modules',
@@ -135,7 +145,7 @@ const hubTotal = total([
   ...covers.slice(3),
   media + 'fuzz-intro.webp',
 ])
-console.log('2D hub with all six covers', hubTotal, 'bytes before compression')
+console.log('2D hub with all nine covers', hubTotal, 'bytes before compression')
 assert(hubTotal < 3_000_000)
 const shared = modules('Player-')
 for (const name of ['Player-', ...worlds]) {

@@ -247,9 +247,9 @@ export function drawMachine(c: Brush, w: number, h: number, game: Battle, art: A
     for (let j = 0; j < 3; j++) box(-52, 26 + j * 9, 97 - j * 11, 4, metal)
     box(-52, 58, 64, 14, paint(i, shadow), 1, 7)
     if (r === 2) {
-      for (let j = 0; j < 2; j++) {
+      for (let j = 0; j < 3; j++) {
         const id = i + j * 3
-        if (landed(id)) picture(id, -55, -74 + j * 78, 110, 70)
+        if (landed(id)) picture(id, -55, -74 + j * 51, 110, 47)
       }
     }
     c.restore()
@@ -294,14 +294,14 @@ export function drawMachine(c: Brush, w: number, h: number, game: Battle, art: A
   poly([-117, 20, -23, 19, 103, 2, -30, 31], orange, 3)
   stroke([-73, 50, -23, 19], ink, 3)
   c.restore()
-  sprite(c, art[6], sx, sy - 39 + Math.sin(t * 3) * 6, 61)
+  sprite(c, art[art.length - 1], sx, sy - 39 + Math.sin(t * 3) * 6, 61)
   for (let i = 0; i < hits.length; i++) {
     const age = stamp(i)
     if (age < 0 || age > 1.3 || r === 1) continue
     const u = clamp(age / 0.44),
       a = slot(i % 3),
       tx = a.x,
-      ty = r === 0 ? 340 : 322 + Math.floor(i / 3) * 78
+      ty = r === 0 ? 340 : 309 + Math.floor(i / 3) * 51
     if (u < 1) {
       const x = sx + (tx - sx) * u,
         y = sy + (ty - sy) * u - 540 * u * (1 - u)

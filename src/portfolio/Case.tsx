@@ -1,4 +1,4 @@
-import { bonus, stamp } from '../worlds/brandRoutes'
+import { brandWorld } from '../worlds/brandRoutes'
 import { useEffect, useRef, useState } from 'react'
 import { Check, Copy, FileText, Link as Chain, Play } from 'lucide-react'
 import { caseLink, portfolio, projects, type Project } from '../content/projects'
@@ -145,7 +145,7 @@ export default function Case({
   const article = useRef<HTMLElement>(null)
   const sequence = fromVoid && world ? projects : portfolio
   const next = sequence[(sequence.indexOf(p) + 1) % sequence.length]
-  const brand = bonus.find((w) => w.p === p)
+  const brand = brandWorld(world)
   const Content = studies[p.slug]
   const returnToHub = fromVoid
   const back = returnToHub ? (flat ? '#arcade' : '#void') : '#work'
@@ -167,31 +167,27 @@ export default function Case({
         <a href={back}>{title}</a>
         <Share />
       </div>
-      {brand && stamp(p) && (
-        <div className="fragment-line" style={{ '--gem': 'var(--accent)' } as React.CSSProperties}>
-          <div role="status">
-            <i aria-hidden="true" />
-            {brand.fragment} · {stamp(p) === 'won' ? 'Completed' : 'Skipped'}
-          </div>
-          <a href="#brands">All brand worlds ↗</a>
-        </div>
-      )}
       {award && (
         <div className="fragment-line" style={{ '--gem': world.color } as React.CSSProperties}>
           <div role="status">
             <i aria-hidden="true" />
             <span>
-              {award.fragment} <small>Design fragment collected · {awards.length}/6</small>
+              {award.fragment}{' '}
+              <small>
+                Design fragment collected · {awards.length}/{worlds.length}
+              </small>
             </span>
           </div>
           <div>
             <a href={gameLink(world, flat, award.route === 'completed')}>
-              {award.route === 'completed' ? world.alternate + ' · up to 12s' : 'Play again'}
+              {award.route === 'completed'
+                ? world.alternate + (brand ? '' : ' · up to 12s')
+                : 'Play again'}
             </a>
             {fromVoid && onward && (
               <a href={flat ? onward.arcade : onward.dock}>Continue to {onward.p.title}</a>
             )}
-            {fromVoid && !onward && <a href="#inside">All six collected · Inside my head</a>}
+            {fromVoid && !onward && <a href="#inside">All nine collected · Inside my head</a>}
           </div>
         </div>
       )}
@@ -240,7 +236,7 @@ export default function Case({
                       : 'Watch film'}
                 </button>
               )}
-              {world ? (
+              {world && (
                 <a className="pill" href={gameLink(world, flat)}>
                   {p === water
                     ? award
@@ -250,12 +246,6 @@ export default function Case({
                       ? 'Replay world'
                       : 'Play world'}
                 </a>
-              ) : (
-                brand && (
-                  <a className="pill dark" href={brand.url}>
-                    Play {brand.name}
-                  </a>
-                )
               )}
               {p.resource && (
                 <a

@@ -1,4 +1,4 @@
-export const counts = [3, 3, 6]
+export const counts = [3, 3, 9]
 export const beat = 15
 export const clamp = (v: number) => Math.max(0, Math.min(1, v))
 export const ease = (v: number) => {
@@ -22,7 +22,7 @@ export function newBattle() {
     assisted: 0,
     guide: false,
     last: -10,
-    hits: [-1, -1, -1, -1, -1, -1],
+    hits: Array<number>(counts[2]).fill(-1),
     drag: null as (Pt & { i: number; dx: number; dy: number; travel: number }) | null,
   }
   const starts = offsets.map(([x, y]) => ({ x, y }))

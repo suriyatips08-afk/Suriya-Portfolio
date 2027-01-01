@@ -1,19 +1,5 @@
-import { brands, type Project } from '../content/projects'
+import { brands } from '../content/projects'
+import { worlds, type WorldInfo } from './progress'
 
-export const bonus = [
-  ['Rose window', 'Identity'],
-  ['Counterweight', 'Balance'],
-  ['Mango shuffle', 'Rhythm'],
-].map(([name, fragment], i) => ({ name, fragment, p: brands[i], url: '#world/' + brands[i].slug }))
-export const brandWorld = (hash: string) =>
-  bonus.find((w) => hash === w.url || hash === '#arcade/' + w.p.slug)
-export function stamp(p: Project, won?: boolean) {
-  const key = 'suriya:brands:v1:' + p.slug
-  try {
-    if (won || (won === false && !localStorage.getItem(key)))
-      localStorage.setItem(key, won ? 'won' : 'seen')
-    return localStorage.getItem(key)
-  } catch {
-    return null
-  }
-}
+export const brandWorld = (w?: WorldInfo) => (w && brands.includes(w.p) ? w : undefined)
+export const brandWorlds = worlds.filter(brandWorld)
